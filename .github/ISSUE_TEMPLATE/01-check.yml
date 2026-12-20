@@ -1,0 +1,36 @@
+name: "Bug or wrong result · 报告问题"
+description: "A command failed, a score is wrong, or a check accepted or rejected the wrong case. / 报错、算错或误判。"
+body:
+  - type: markdown
+    attributes:
+      value: "Please use synthetic data only. Remove private paths, tokens and unpublished results. 请仅使用合成样例，移除私人路径、凭据和未发表结果。"
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What went wrong? / 问题类型"
+      options:
+        - "Unexpected acceptance / 错误放行"
+        - "Unexpected rejection / 错误拦截"
+        - "Wrong score / 计算错误"
+        - "Install, CLI or docs / 安装、命令或文档"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "DL-Lean version, Python and OS / 版本与环境"
+      placeholder: "atlas-dl-lean 0.2.1, Python 3.13, Linux"
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "Command and minimal input / 命令与最小输入"
+      description: "Include a few synthetic JSONL records or steps. / 请用几条合成记录或简短步骤复现。"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Expected and observed behavior / 预期与实际结果"
+      description: "For a metric, show the calculation or a public reference. / 指标问题请附手算过程或公开参考。"
+    validations:
+      required: true

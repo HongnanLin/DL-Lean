@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "sample_count": 4,
+  "unanswered": 1,
+  "score": 0.75,
+  "single_arm_ci95": [
+    0.25,
+    1
+  ],
+  "panel_checks": 8,
+  "panel_required": 8,
+  "scale_verified": false,
+  "missing_calibration_blocked": true,
+  "dropped_item_blocked": true
+}

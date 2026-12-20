@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "panels": [
+    {
+      "panel": "gsm8k-test",
+      "n": 1319,
+      "units": 1319,
+      "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      "canonical_sha256": "65171c914f294003cebc199997b7aa01d23ef3109428f2820674f4d5b0d8ddd7",
+      "intact": true,
+      "reordered": true,
+      "rejected_variants": 4
+    },
+    {
+      "panel": "qvhighlights-val-mr",
+      "n": 1550,
+      "units": 474,
+      "source_sha256": "f668a1eaea156ec5315e14718999cea043a8cf948d3cafbd8e8d655318c3cd02",
+      "canonical_sha256": "57118d5264bb53bfa98194ff714f930d84134b9a22bc4c14a22bf0f7a755283c",
+      "intact": true,
+      "reordered": true,
+      "rejected_variants": 4
+    },
+    {
+      "panel": "qvhighlights-val-hl",
+      "n": 1550,
+      "units": 474,
+      "source_sha256": "f668a1eaea156ec5315e14718999cea043a8cf948d3cafbd8e8d655318c3cd02",
+      "canonical_sha256": "67821b0c1ed96cbe1e8512caac4bad322fc061ae19ec65f7e111dd8d9e4f329e",
+      "intact": true,
+      "reordered": true,
+      "rejected_variants": 4
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "profile": "development-regressions@1",
+  "valid": 9,
+  "invalid": 30,
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "cases": [
+    {
+      "case": "formula/equivalent",
+      "expected": "accept",
+      "status": "pass",
+      "correct": true
+    },
+    {
+      "case": "formula/wrong",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "formula/odd",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "formula/drift",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "gradient/masked",
+      "expected": "accept",
+      "status": "pass",
+      "correct": true
+    },
+    {
+      "case": "gradient/all_items",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "gradient/flat",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "training/three_updates",
+      "expected": "accept",
+      "status": "pass",
+      "correct": true
+    },
+    {
+      "case": "training/one_snapshot",
+      "expected": "block",
+      "status": "warn",
+      "correct": true
+    },
+    {
+      "case": "training/last_grad_zero",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "parser/yesno",
+      "expected": "accept",
+      "status": "pass",
+      "correct": true
+    },
+    {
+      "case": "parser/swapped",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "parser/default_no",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "parser/repeated",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "parser/prefix",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "parser/degenerate",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "scan/present",
+      "expected": "accept",
+      "status": "pass",
+      "correct": true
+    },
+    {
+      "case": "scan/incomplete",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "intervention/small",
+      "expected": "accept",
+      "status": "pass",
+      "correct": true
+    },
+    {
+      "case": "intervention/off",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "intervention/negative",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "intervention/placebo",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "split/disjoint",
+      "expected": "accept",
+      "status": "pass",
+      "correct": true
+    },
+    {
+      "case": "split/shared_id",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "split/source",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "split/alias",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "split/missing_parent",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "split/replace_keys",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "statistics/independent",
+      "expected": "accept",
+      "status": "pass",
+      "correct": true
+    },
+    {
+      "case": "statistics/one_unit",
+      "expected": "block",
+      "status": "invalid",
+      "correct": true
+    },
+    {
+      "case": "statistics/duplicate",
+      "expected": "block",
+      "status": "invalid",
+      "correct": true
+    },
+    {
+      "case": "statistics/pseudo_replication",
+      "expected": "block",
+      "status": "invalid",
+      "correct": true
+    },
+    {
+      "case": "claims/correct",
+      "expected": "accept",
+      "status": "pass",
+      "correct": true
+    },
+    {
+      "case": "claims/reversal",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "claims/unbound",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "claims/wrong_relation",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "claims/wrong_cell",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "claims/margin",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    },
+    {
+      "case": "claims/significance",
+      "expected": "block",
+      "status": "fail",
+      "correct": true
+    }
+  ]
+}

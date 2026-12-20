@@ -1,0 +1,19 @@
+name: "Idea or new check · 提建议"
+description: "Suggest a use case, metric or documentation improvement. / 新场景、指标或文档建议。"
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: "What would you like to do? / 想解决什么问题？"
+      description: "English or Chinese is welcome. Use public or synthetic examples. / 中英文均可，请只提供公开或合成示例。"
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: "What should pass or fail? / 哪些情况应该通过或拦截？"
+      placeholder: "One valid case and one counterexample / 一个正常样例和一个反例"
+  - type: input
+    id: source
+    attributes:
+      label: "Optional public reference / 公开参考链接（可选）"

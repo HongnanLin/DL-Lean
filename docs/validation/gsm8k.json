@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "completions": "synthetic",
+  "official_answer_matches": 1319,
+  "generated_string_matches": 4096,
+  "matched_aggregate": true,
+  "swapped_ids_blocked": true,
+  "n": 1319,
+  "unparsed": 440,
+  "correct": 440,
+  "scorer_sha256": "c22b81bccaaebfd1123be296e8b3c3dca3ddc704c46b70bf4a50603bb627e197",
+  "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "question_order_sha256": "a2e62799a90b7fc7d0f5a1113e21add925ea45208be8d4e67383f0e37e883a9f"
+}

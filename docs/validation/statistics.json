@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "scipy": "1.16.2",
+  "sign_flip_comparisons": 48,
+  "weighted_cluster_counts": [
+    2,
+    3,
+    5,
+    8,
+    11,
+    17,
+    24,
+    37
+  ],
+  "columns": [
+    "p_raw",
+    "p_bh_fdr",
+    "p_holm"
+  ],
+  "absolute_tolerance": 5.1e-07
+}

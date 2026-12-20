@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "torch": "2.8.0+cpu",
+  "numpy": "2.2.6",
+  "device": "cpu",
+  "operations": [
+    "attention",
+    "bivariate",
+    "layernorm",
+    "linear",
+    "masked",
+    "silu"
+  ],
+  "forward_trials": 72,
+  "gradcheck_trials": 24,
+  "vjp_tensors": 132,
+  "forward_abs_max": 7.105427357601002e-15,
+  "vjp_abs_max": 0.0000016455011291327537,
+  "vjp_atol": 0.00001,
+  "vjp_rtol": 0.0001
+}

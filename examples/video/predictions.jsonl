@@ -1,0 +1,4 @@
+{"qid":1,"vid":"clip-a","pred_relevant_windows":[[1,4,0.9]]}
+{"qid":2,"vid":"clip-a","pred_relevant_windows":[[1,4,0.8]]}
+{"qid":3,"vid":"clip-b","pred_relevant_windows":[[12,16,0.9],[0,4,0.7]]}
+{"qid":4,"vid":"clip-c","pred_relevant_windows":[[6,10,0.8]]}

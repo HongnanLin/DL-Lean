@@ -1,0 +1,13 @@
+{
+  "comparisons": [
+    {
+      "name": "Recall at rank 1",
+      "items": [
+        {"id": 1, "cluster_id": "clip-a", "ours": 1, "base": 0},
+        {"id": 2, "cluster_id": "clip-a", "ours": 0, "base": 1},
+        {"id": 3, "cluster_id": "clip-b", "ours": 0, "base": 0},
+        {"id": 4, "cluster_id": "clip-c", "ours": 1, "base": 0}
+      ]
+    }
+  ]
+}
