@@ -4,7 +4,7 @@
 
 # ![DL-Lean。A 答对前两题，B 答对后两题，两次准确率都是 50%。](docs/assets/dl-lean.svg)
 
-<p align="center"><strong>从总分追到每一道题，查清模型究竟改变了什么。</strong></p>
+<p align="center"><strong>逐题核验，找出总分掩盖的变化。</strong></p>
 <p align="center">
   <a href="docs/guide.zh-CN.md">使用手册</a> ·
   <a href="docs/validation.zh-CN.md">验证记录</a> ·
@@ -89,6 +89,6 @@ atlas-dl-lean paired-exact \
 
 DL-Lean 只检查实际给出的输入和证据，不能证明任意输入下程序都正确，也不能判断研究创新性。项目名来自对小型可复算检查的兴趣，代码使用 Python，不依赖 Lean 证明助手。正式复审结论另需接入可信的独立复审系统。
 
-**碰到误判了？** 欢迎[提交最小复现](https://github.com/HongnanLin/DL-Lean/issues/new?template=01-check.yml)，也可以[建议新的检查项](https://github.com/HongnanLin/DL-Lean/issues/new?template=02-idea.yml)。中英文都可以，请使用合成数据。
+可以[咨询用法](https://github.com/HongnanLin/DL-Lean/issues/new?template=03-question.md)、[报告误判](https://github.com/HongnanLin/DL-Lean/issues/new?template=01-check.yml)，也可以[建议新的检查项](https://github.com/HongnanLin/DL-Lean/issues/new?template=02-idea.yml)。中英文都可以，请使用合成数据。
 
 [参与贡献](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT 许可证](LICENSE)

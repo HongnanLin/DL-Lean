@@ -1,6 +1,6 @@
 # Contributing · 参与贡献
 
-[Report a problem](https://github.com/HongnanLin/DL-Lean/issues/new?template=01-check.yml) · [Suggest a check](https://github.com/HongnanLin/DL-Lean/issues/new?template=02-idea.yml) · [Open a question](https://github.com/HongnanLin/DL-Lean/issues/new)
+[Report a problem](https://github.com/HongnanLin/DL-Lean/issues/new?template=01-check.yml) · [Suggest a check](https://github.com/HongnanLin/DL-Lean/issues/new?template=02-idea.yml) · [Ask a question](https://github.com/HongnanLin/DL-Lean/issues/new?template=03-question.md)
 
 We welcome English and Chinese. A two-row counterexample can be more useful than a long experiment log.
 

@@ -4,7 +4,7 @@
 
 # ![DL-Lean. Run A gets the first two questions right. Run B gets the last two right. Both score 50%.](docs/assets/dl-lean.svg)
 
-<p align="center"><strong>Check what changed behind a model score.</strong></p>
+<p align="center"><strong>See what the average hides.</strong></p>
 <p align="center">
   <a href="docs/guide.md">Guide</a> ·
   <a href="docs/validation.md">Validation</a> ·
@@ -89,6 +89,6 @@ See [validation inputs, results and commands](docs/validation.md). These compari
 
 DL-Lean runs finite checks. It cannot prove correctness for all inputs or establish scientific novelty. The name reflects an interest in small, replayable checks. The package is written in Python and has no dependency on the Lean proof assistant. Formal review decisions require a separate trusted review system.
 
-**Found a wrong verdict?** [Report a minimal example](https://github.com/HongnanLin/DL-Lean/issues/new?template=01-check.yml) or [suggest a check](https://github.com/HongnanLin/DL-Lean/issues/new?template=02-idea.yml). English and Chinese are welcome. Please use synthetic data.
+[Ask a question](https://github.com/HongnanLin/DL-Lean/issues/new?template=03-question.md), [report a wrong result](https://github.com/HongnanLin/DL-Lean/issues/new?template=01-check.yml) or [suggest a check](https://github.com/HongnanLin/DL-Lean/issues/new?template=02-idea.yml). English and Chinese are welcome. Please use synthetic data.
 
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
