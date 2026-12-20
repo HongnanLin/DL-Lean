@@ -9,7 +9,7 @@
   <a href="docs/guide.md">Guide</a> ·
   <a href="docs/validation.md">Validation</a> ·
   <a href="https://github.com/HongnanLin/DL-Lean/releases/tag/v1.0.1">v1.0.1</a> ·
-  <a href="LICENSE">MITNC-1.0</a>
+  <a href="LICENSE">License</a>
 </p>
 
 **DL-Lean checks the evidence behind a deep learning result.** Give it an answer key and two prediction files. It matches examples by ID, recomputes scores and counts gains and losses on the same examples. You can also check training traces, record evaluation attempts and link paper claims to their inputs.
@@ -23,9 +23,10 @@ Install the [release wheel](https://github.com/HongnanLin/DL-Lean/releases/downl
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-repo=https://github.com/HongnanLin
+host=github.com/HongnanLin
+repo=https://$host/DL-Lean
 python -m pip install \
-  "git+$repo/DL-Lean.git@v1.0.1"
+  "git+$repo.git@v1.0.1"
 atlas-dl-lean demo
 ```
 
@@ -54,20 +55,24 @@ Look for **`decision_flips: 4`**. Both models get two questions right, but they 
 Write the four-example dataset to a **new** directory, then run the same comparison on disk.
 
 ```bash
-atlas-dl-lean demo --write-to demo-data
+atlas-dl-lean demo \
+  --write-to demo-data
+cd demo-data
 atlas-dl-lean paired-exact \
-  --plan demo-data/gold.jsonl \
-  --ours demo-data/b.jsonl \
-  --rival demo-data/a.jsonl
+  --plan gold.jsonl \
+  --ours b.jsonl \
+  --rival a.jsonl
+cd ..
 ```
 
 Replace these files with your own JSON Lines records. Keep one row per ID in each file.
 
-| File | First row | Role |
-| --- | --- | --- |
-| `gold.jsonl` | `{"id":1,"label":"yes"}` | Answer key |
-| `a.jsonl` | `{"id":1,"prediction":"yes"}` | Baseline |
-| `b.jsonl` | `{"id":1,"prediction":"no"}` | Candidate |
+- **Answer key** `gold.jsonl`<br>
+  `{"id":1,"label":"yes"}`
+- **Baseline** `a.jsonl`<br>
+  `{"id":1,"prediction":"yes"}`
+- **Candidate** `b.jsonl`<br>
+  `{"id":1,"prediction":"no"}`
 
 An unanswered item stays in the file as `"prediction": null`. Missing or duplicate IDs fail the comparison. Include `raw` on both sides to compare text verbatim. Without it, text agreement is unknown.
 

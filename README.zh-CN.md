@@ -9,7 +9,7 @@
   <a href="docs/guide.zh-CN.md">使用指南</a> ·
   <a href="docs/validation.zh-CN.md">验证记录</a> ·
   <a href="https://github.com/HongnanLin/DL-Lean/releases/tag/v1.0.1">v1.0.1</a> ·
-  <a href="LICENSE">MITNC-1.0</a>
+  <a href="LICENSE">许可</a>
 </p>
 
 **DL-Lean 帮你核对深度学习实验结论的依据。** 给它一份标准答案和两份预测，就能按样本 ID 对齐，重算分数，数清改对、改错了多少题。你也可以检查训练中哪些参数真的更新了，记录每次评测，再从论文表格追溯到原始结果。
@@ -23,9 +23,10 @@
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-repo=https://github.com/HongnanLin
+host=github.com/HongnanLin
+repo=https://$host/DL-Lean
 python -m pip install \
-  "git+$repo/DL-Lean.git@v1.0.1"
+  "git+$repo.git@v1.0.1"
 atlas-dl-lean demo
 ```
 
@@ -54,20 +55,24 @@ atlas-dl-lean demo
 把示例写入一个**尚不存在的目录**，再从文件复算一次。
 
 ```bash
-atlas-dl-lean demo --write-to demo-data
+atlas-dl-lean demo \
+  --write-to demo-data
+cd demo-data
 atlas-dl-lean paired-exact \
-  --plan demo-data/gold.jsonl \
-  --ours demo-data/b.jsonl \
-  --rival demo-data/a.jsonl
+  --plan gold.jsonl \
+  --ours b.jsonl \
+  --rival a.jsonl
+cd ..
 ```
 
 把下面三份 JSON Lines 文件换成自己的数据。每个 ID 在每份文件里各出现一次。
 
-| 文件 | 第一行 | 用途 |
-| --- | --- | --- |
-| `gold.jsonl` | `{"id":1,"label":"yes"}` | 标准答案 |
-| `a.jsonl` | `{"id":1,"prediction":"yes"}` | 基线 |
-| `b.jsonl` | `{"id":1,"prediction":"no"}` | 新方法 |
+- **标准答案** `gold.jsonl`<br>
+  `{"id":1,"label":"yes"}`
+- **基线** `a.jsonl`<br>
+  `{"id":1,"prediction":"yes"}`
+- **新方法** `b.jsonl`<br>
+  `{"id":1,"prediction":"no"}`
 
 没作答也保留这一行，写成 `"prediction": null`。ID 缺失或重复都会报错。要核对逐字一致率，两边都要保留 `raw` 原文，否则该项显示为 `null`。
 
