@@ -237,6 +237,22 @@ class Demo:
 
 
 class Protocol(TestCase):
+    def test_utc_clock_preserves_one_to_six_fractional_digits(self):
+        from datetime import datetime, timezone
+
+        prefix = "2024-02-29T23:59:59"
+        for size in range(7):
+            digits = "123456"[:size]
+            suffix = "." + digits if size else ""
+            expected = datetime(2024, 2, 29, 23, 59, 59, int(digits.ljust(6, "0")), timezone.utc)
+            with self.subTest(precision=size):
+                self.assertEqual(fc.time_value(prefix + suffix + "Z"), expected)
+        for invalid in ("", "+00:00", ".Z", ".1234567Z", "Z ", "z"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                fc.time_value(prefix + invalid)
+        with self.assertRaises(ValueError):
+            fc.time_value("2023-02-29T23:59:59Z")
+
     def demo(self, n=3):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

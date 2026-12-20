@@ -19,7 +19,7 @@ body:
     id: version
     attributes:
       label: "DL-Lean version, Python and OS / 版本与环境"
-      placeholder: "atlas-dl-lean 0.2.1, Python 3.13, Linux"
+      placeholder: "atlas-dl-lean 0.2.2, Python 3.13, Linux"
   - type: textarea
     id: reproduce
     attributes:

@@ -18,7 +18,7 @@ atlas-dl-lean --version
 atlas-dl-lean demo
 ```
 
-You can use `python -m atlas_dl_lean` in place of `atlas-dl-lean`. To install the wheel from [Releases](https://github.com/HongnanLin/DL-Lean/releases), use `python -m pip install ./atlas_dl_lean-0.2.1-py3-none-any.whl`. NumPy is the only runtime dependency for the examples. From a checkout, install `'.[images]'` for image hashing or `'.[torch]'` for PyTorch diagnostics.
+You can use `python -m atlas_dl_lean` in place of `atlas-dl-lean`. To install the wheel from [Releases](https://github.com/HongnanLin/DL-Lean/releases), use `python -m pip install ./atlas_dl_lean-0.2.2-py3-none-any.whl`. NumPy is the only runtime dependency for the examples. From a checkout, install `'.[images]'` for image hashing or `'.[torch]'` for PyTorch diagnostics.
 
 ## Compare answers
 
@@ -125,7 +125,7 @@ The commands below describe stages in a real project. Run them from its root aft
 1. Print `atlas-dl-lean benchmark --project . --template`. Fill in the dataset, split, exact checkpoint, budget, prompt, evaluator, scoring unit and source table. List predictions for controlled baselines separately from published values. Freeze with `benchmark --project . --freeze plan.json`. Keep development examples separate from official test data from the start.
 2. Use the frozen panel’s `verification` profile to declare its method, scorer and parser. Pin development data, official panel, evaluator and required code/specifications in `.atlas-autopilot/EVAL_LOCK.json`. Register the held-out panel with `sealed-test --project . --action register --name heldout --path gold.jsonl`. Registration records a digest. It cannot observe direct filesystem reads.
 3. Use `registry` to find the ordered input requirements. `replay` computes a check. `certify` also stores a passing result with its inputs and digests. For example, `certify --project . --name split_audit --input dev.jsonl --input gold.jsonl`. Record an evaluator scan, applicable parser and kernel checks, and development probes. Prompted methods need unseen-template evidence. Controlled comparisons need locked implementations and fidelity records.
-4. Bind a separately measured official baseline to its source excerpt with `calibration-source`. Keep the calibration observations separate from the candidate predictions. Do not tune on official test items. A measured baseline, the reference score, matching checkpoint and full denominator all matter.
+4. Bind a separately measured official baseline to its source excerpt with `calibration-source`. Keep the calibration observations separate from the candidate predictions. Do not tune on official test items. The measured checkpoint `model_id` and published checkpoint `anchor_model_id` in `HARNESS_LOCK.json` must both match the frozen panel’s `backbone`. Use the full official denominator, retain the measured artifact and record both score units.
 
 ```bash
 atlas-dl-lean obligations --project . --scope scale
@@ -136,7 +136,7 @@ For a registered, unopened panel with no final prediction files, the first comma
 
 ### After evaluation
 
-Log the actual evaluation access exactly once with `sealed-test --action access` and a reason. Never reset access history. Register the scores, link measured board rows to raw evidence, and record any applicable training, intervention and paired checks. Batch drift is the absolute difference in locked weighted mean scores, in percentage points. The `batch_changes` counts expose offsets. The method-off comparison still uses the largest per-item difference.
+Log the actual evaluation access exactly once with `sealed-test --action access` and a reason. Never reset access history. Register the scores, link measured board rows to raw evidence, and record any applicable training, intervention and paired checks. Batch drift is the absolute difference in locked weighted mean scores, in percentage points. One answer flipping out of 4,000 equal-weight items moves accuracy by 0.025 percentage points. The `batch_changes` counts expose gains and losses even if they cancel. The method-off comparison still uses the largest per-item difference.
 
 ```bash
 atlas-dl-lean obligations --project . --scope submission

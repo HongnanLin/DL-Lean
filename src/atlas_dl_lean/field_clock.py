@@ -33,7 +33,9 @@ def time_value(value):
         ),
         "precise UTC timestamp ending in Z required",
     )
-    return datetime.fromisoformat(value)
+    # Python 3.10 fromisoformat cannot read Z or arbitrary fractional precision.
+    fmt = "%Y-%m-%dT%H:%M:%S.%fZ" if "." in value else "%Y-%m-%dT%H:%M:%SZ"
+    return datetime.strptime(value, fmt).replace(tzinfo=timezone.utc)
 
 
 def signature(custodian, case):

@@ -306,7 +306,7 @@ def file_digests(root, names):
                 and path.resolve() == path,
                 "indirect evidence",
             )
-            digest = hashlib.file_digest(source, "sha256").hexdigest()
+            digest = evidence.digest_stream(source)
             end = os.fstat(source.fileno())
             evidence.require(
                 path.stat() == end

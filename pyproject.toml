@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atlas-dl-lean"
-version = "0.2.1"
+version = "0.2.2"
 description = "Replay deep learning evaluations and trace reported scores to per-example evidence."
 readme = "README.md"
 license = "MIT"

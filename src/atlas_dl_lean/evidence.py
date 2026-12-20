@@ -36,14 +36,19 @@ def serialized(fn):
     return write
 
 
+def digest_stream(source):
+    """Read an already opened file without re-resolving its path."""
+    if hasattr(hashlib, "file_digest"):
+        return hashlib.file_digest(source, "sha256").hexdigest()
+    h = hashlib.sha256()
+    for chunk in iter(lambda: source.read(1 << 20), b""):
+        h.update(chunk)
+    return h.hexdigest()
+
+
 def digest(path):
-    with path.open("rb") as f:
-        if hasattr(hashlib, "file_digest"):
-            return hashlib.file_digest(f, "sha256").hexdigest()
-        h = hashlib.sha256()
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-        return h.hexdigest()
+    with path.open("rb") as source:
+        return digest_stream(source)
 
 
 def typed(x):

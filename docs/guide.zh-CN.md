@@ -4,7 +4,7 @@
 
 请在独立目录中试用。默认安装可离线执行复算，不含托管复审服务。
 
-本页使用 `atlas-dl-lean` 0.2.1。所有项目路径相对科研项目根目录。下列命令中的文件名是示例，正式运行要换成真实输入。命令生成的 JSON 草稿只能补充事实，不能充当观测。完整可运行的最小样例见 [panel_check.py](../examples/panel_check.py)。
+本页使用 `atlas-dl-lean` 0.2.2。所有项目路径相对科研项目根目录。下列命令中的文件名是示例，正式运行要换成真实输入。命令生成的 JSON 草稿只能补充事实，不能充当观测。完整可运行的最小样例见 [panel_check.py](../examples/panel_check.py)。
 
 ## 从源码安装
 
@@ -20,7 +20,7 @@ atlas-dl-lean --version
 atlas-dl-lean demo
 ```
 
-命令也可以写成 `python -m atlas_dl_lean`。从[版本页](https://github.com/HongnanLin/DL-Lean/releases)下载 wheel 后，用 `python -m pip install ./atlas_dl_lean-0.2.1-py3-none-any.whl` 安装。图像近重复检查可选装 `'.[images]'`，PyTorch 诊断可选装 `'.[torch]'`。
+命令也可以写成 `python -m atlas_dl_lean`。从[版本页](https://github.com/HongnanLin/DL-Lean/releases)下载 wheel 后，用 `python -m pip install ./atlas_dl_lean-0.2.2-py3-none-any.whl` 安装。图像近重复检查可选装 `'.[images]'`，PyTorch 诊断可选装 `'.[torch]'`。
 
 ## 视频评测
 

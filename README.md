@@ -25,7 +25,7 @@ python -m venv .venv
 source .venv/bin/activate
 repo=https://github.com/HongnanLin
 python -m pip install \
-  "git+$repo/DL-Lean.git@v0.2.1"
+  "git+$repo/DL-Lean.git@v0.2.2"
 atlas-dl-lean demo
 ```
 

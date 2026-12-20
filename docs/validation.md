@@ -4,6 +4,16 @@
 
 The reference checks below compare **evaluators** using existing or synthetic predictions. They do not establish model quality, novelty or general error-detection rates. The reports contain aggregates and input digests. Public datasets, third-party code and model weights are separate.
 
+## Tested environments for 0.2.2
+
+| Linux, CPU | NumPy | What ran |
+| --- | --- | --- |
+| Python 3.10.21 | 1.24.0 | Core suite and installed wheel, including timestamps and evidence files |
+| Python 3.12.3 | 1.26.4 | Core suite |
+| Python 3.13.2 | 2.2.6 | Full suite with PyTorch 2.8.0+cpu, 168 tests and 269 subtests passed |
+
+The two core runs each passed 160 tests. The optional PyTorch integration module and a separate PyTorch check were skipped on those two interpreters. The full run had no skips.
+
 ## Reference comparisons
 
 | Check | Inputs | Result |

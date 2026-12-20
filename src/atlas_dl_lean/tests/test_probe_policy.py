@@ -12,6 +12,25 @@ from atlas_dl_lean import probe_policy as policy
 
 
 class PanelComparison(unittest.TestCase):
+    def test_probe_files_match_the_same_digest_without_file_digest(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        compat = SimpleNamespace(sha256=hashlib.sha256)
+        data = b"a" * (1 << 20) + b"final chunk"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "sample.bin"
+            path.write_bytes(data)
+            expected = {path.name: hashlib.sha256(data).hexdigest()}
+            self.assertEqual(policy.file_digests(root, [path.name]), expected)
+            with (
+                patch.object(policy, "hashlib", compat),
+                patch.object(policy.evidence, "hashlib", compat),
+            ):
+                self.assertEqual(policy.file_digests(root, [path.name]), expected)
+                self.assertEqual(policy.evidence.digest(path), expected[path.name])
+
     def setUp(self):
         self.native = dict(
             track="dev",
@@ -99,7 +118,9 @@ class PanelComparison(unittest.TestCase):
             self.assertTrue(row["ci_excludes_zero"])
 
     def test_late_edit_does_not_reuse_a_frozen_result(self):
-        root = Path(self.enterContext(TemporaryDirectory()))
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
         meta = root / ".atlas-autopilot"
         meta.mkdir()
         (root / "eval.txt").write_text("eval")
