@@ -8,11 +8,13 @@ The reference checks below compare **evaluators** using existing or synthetic pr
 
 | Linux, CPU | NumPy | Tests passed |
 | --- | --- | --- |
-| Python 3.10.21 | 1.24.0 | 217 core tests |
-| Python 3.12.3 | 1.26.4 | 217 core tests |
+| Python 3.10.21 | 1.24.0 | 218 tests |
+| Python 3.12.3 | 1.26.4 | 218 tests |
 | Python 3.13.2 | 2.2.6 | 238 tests and 358 subtests with PyTorch 2.8.0+cpu |
 
-The first two runs used unittest discovery and skipped 15 optional checks each. The third ran pytest with CPU PyTorch and had no skips. Test counts differ with optional modules and collection methods. The [trial example](../examples/trial_budget.py) and both README outputs are checked against code. The 1.0.1 runs also reproduced the development, gradient and statistical reports below. The external dataset comparisons are retained from earlier validation and identified by input digest.
+The first two environments ran without PyTorch. In each, `unittest` started 232 tests. It recorded 218 passes and 14 individual skips. It also skipped the entire `OptimizerTests` class at setup, before its six tests started. That accounts for the 15 skip records in the log. The third environment ran all 238 tests with pytest and CPU PyTorch.
+
+The [trial example](../examples/trial_budget.py) and both README outputs are checked against code. The 1.0.1 runs also reproduced the development, gradient and statistical reports below. The external dataset comparisons are retained from earlier validation and identified by input digest.
 
 ## Reference comparisons
 
