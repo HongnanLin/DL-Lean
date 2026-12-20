@@ -90,6 +90,24 @@ class DemoTests(unittest.TestCase):
         self.assertAlmostEqual(result["observed_diff"], 0.25)
         self.assertFalse(result["ci95_excludes_zero"])
 
+    def test_trial_count_in_the_figure_matches_the_calculation(self):
+        from runpy import run_path
+        import xml.etree.ElementTree as ET
+
+        home = Path(__file__).resolve().parents[3]
+        run = run_path(str(home / "examples/trial_budget.py"))["run"]
+        with tempfile.TemporaryDirectory() as temp:
+            report = run(Path(temp).resolve())
+        rows = report["results"]
+        self.assertEqual([r["attempts"] for r in rows], [1, 20])
+        self.assertEqual([r["significant"] for r in rows], [True, False])
+        for name in ("trials.svg", "trials.zh-CN.svg"):
+            drawing = ET.parse(home / "docs/assets" / name)
+            values = {node.text for node in drawing.iter("{http://www.w3.org/2000/svg}text")}
+            for row in rows:
+                self.assertEqual(row["raw_p"], 2 / 256)
+                self.assertIn(str(row["holm_p"]), values)
+
     def test_both_readmes_match_the_cli(self):
         import re
 

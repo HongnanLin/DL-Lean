@@ -52,9 +52,7 @@ class ReleaseScopes(unittest.TestCase):
         self.assertEqual(cli["missing"], [])
         self.assertFalse(cli["verified"])
         self.assertIn("score", history._inspect(self.p, False)["obligations_missing"])
-        self.assertEqual(
-            vault.sealed_test_status(self.p)["splits"]["evaluation"]["access_count"], 0
-        )
+        self.assertEqual(vault.sealed_test_status(self.p)["splits"]["evaluation"]["access_count"], 0)
         self.assertFalse(ev.verdict(self.p, "scale", "phase")["verified"])
         for report in (ob.inspect(self.p), self.f.cli("obligations", "--project", ".")):
             self.assertTrue({"sealed_test", "score"} <= set(report["missing"]))
@@ -92,32 +90,21 @@ class ReleaseScopes(unittest.TestCase):
         (self.p / "grader.py").write_text("pass")
         decision = ev.verdict(self.p, "scale", preflight=True)
         self.assertFalse(decision["verified"])
-        self.assertTrue(
-            {"eval_lock", "eval_mutate"} <= set(decision["checks"]["obligations"]["missing"])
-        )
+        self.assertTrue({"eval_lock", "eval_mutate"} <= set(decision["checks"]["obligations"]["missing"]))
 
     def test_prompted_trainable_still_needs_every_prerun_assay(self):
         root = self.p.parent / "train"
         root.mkdir()
         training_case.prepare(root, [], prompted=True)
-        keep = {
-            "eval_mutate",
-            "split_audit",
-            "ceiling_probe",
-            "template_shift",
-            "eq_check",
-            "grad_check",
-        }
+        keep = {"eval_mutate", "split_audit", "ceiling_probe", "template_shift", "eq_check", "grad_check"}
         before_run(root, keep)
         for name in ("predicted", "reference", "trace.json", "interventions.json", "pairs.json"):
             (root / name).unlink()
         vault.sealed_test_register(root, "test", root / "gold")
         result = ob.inspect(root, scope="scale")
         self.assertEqual(result["missing"], [], result)
-        self.assertTrue(
-            {"traincheck", "score", "results", "metamorphic", "stats_check"}
-            <= set(result["deferred"]["primary"])
-        )
+        self.assertTrue({"traincheck", "score", "results", "metamorphic", "stats_check"}
+                        <= set(result["deferred"]["primary"]))
         path = root / ".atlas-autopilot/DL_LEAN_CERTIFICATES.json"
         certs = read(path)
         for kind in sorted(keep):
@@ -136,44 +123,22 @@ class BatchDrift(unittest.TestCase):
 
     def run_effect(self, gold, own, batch, *, off=None, metric="exact"):
         root = self.root
-        v = dict(
-            method="inference",
-            scorer=metric,
-            parser="native",
-            unit_key="id",
-            panel="gold",
-            predictions="own",
-            mechanism=False,
-            implementation="model.py",
-        )
+        v = dict(method="inference", scorer=metric, parser="native", unit_key="id",
+                 panel="gold", predictions="own", mechanism=False, implementation="model.py")
         panel = dict(verification=v, unit="percent", direction="higher")
-
         def write(name, rows):
-            (root / name).write_text(
-                "".join(json.dumps(dict(id=i, **r)) + "\n" for i, r in enumerate(rows))
-            )
-
+            (root / name).write_text("".join(json.dumps(dict(id=i, **r)) + "\n" for i, r in enumerate(rows)))
         write("gold", [dict(label="yes", weight=w) for w in gold])
-        for name, values in (
-            ("own", own),
-            ("batch", batch),
-            ("native", own),
-            ("off", own if off is None else off),
-        ):
-            write(
-                name,
-                [
-                    dict(prediction="yes" if x else "no") if metric == "exact" else dict(value=x)
-                    for x in values
-                ],
-            )
+        for name, values in (("own", own), ("batch", batch), ("native", own), ("off", own if off is None else off)):
+            write(name, [dict(prediction="yes" if x else "no") if metric=="exact"
+                         else dict(value=x) for x in values])
         data = ob.interventions(root, panel, {k: k for k in ("native", "off", "batch")})
         path = root / "effect.json"
         ev.atomic(path, data)
         return data, checks.run_metamorphic_check(path)["status"]
 
     def test_one_in_four_thousand_is_not_one_hundred_points(self):
-        x, result = self.run_effect([1] * 4000, [1] * 4000, [0] + [1] * 3999)
+        x, result = self.run_effect([1]*4000, [1]*4000, [0]+[1]*3999)
         self.assertAlmostEqual(x["batch_invariance_max_diff_pp"], 0.025)
         self.assertEqual(result, "pass")
         self.assertEqual(x["batch_changes"]["decreased"], 1)
@@ -181,7 +146,7 @@ class BatchDrift(unittest.TestCase):
     def test_locked_weights_limit_and_sign(self):
         for weight, result in ((2, "pass"), (3, "pass"), (4, "fail")):
             with self.subTest(weight=weight):
-                x, status = self.run_effect([weight, 1000 - weight], [0, 1], [1, 1])
+                x, status = self.run_effect([weight, 1000-weight], [0, 1], [1, 1])
                 self.assertAlmostEqual(x["batch_invariance_max_diff_pp"], weight / 10)
                 self.assertEqual(status, result)
 

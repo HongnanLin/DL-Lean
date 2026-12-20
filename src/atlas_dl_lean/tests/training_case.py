@@ -96,9 +96,7 @@ def prepare(root: Path, arms, *, board_schema="atlas.results-board@1", prompted=
         reported_value=0.70,
     )
     ev.atomic(root / "plan.json", plan)
-    ev.freeze(
-        root, root / "plan.json", reason="Testing post-result registration for a restored anchor"
-    )
+    ev.freeze(root, root / "plan.json", reason="Testing post-result registration for a restored anchor")
     ev.atomic(
         root / "ceiling.json",
         dict(arena.spec(panel, "ceiling_probe"), probe_kind="always_on", elapsed_seconds=30),
@@ -162,9 +160,7 @@ def prepare(root: Path, arms, *, board_schema="atlas.results-board@1", prompted=
         (root / name).write_text("\n".join(map(json.dumps, rows)) + "\n")
     vault.sealed_test_register(root, "evaluation", root / "gold")
     vault.sealed_test_access(root, "evaluation", "frozen synthetic evaluation")
-    spec = obligations.interventions(
-        root, panel, {k: k for k in ("off", "batch", "placebo", "native")}
-    )
+    spec = obligations.interventions(root, panel, {k: k for k in ("off", "batch", "placebo", "native")})
     ev.atomic(root / v["interventions"], spec)
     hashes = {
         field + "_sha256": ev.digest(root / v[field])
@@ -210,9 +206,7 @@ def prepare(root: Path, arms, *, board_schema="atlas.results-board@1", prompted=
     ]
     if prompted:
         locked.append("shift.json")
-        check = tc.certify(
-            root, "template_shift", ["shift.json", "development", "variant-0", "variant-1"]
-        )
+        check = tc.certify(root, "template_shift", ["shift.json", "development", "variant-0", "variant-1"])
         if not check["certified"]:
             raise ValueError(check)
     lock.setdefault("files", {}).update({path: ev.digest(root / path) for path in locked})
@@ -257,8 +251,7 @@ def calibration(root, correct):
     observed = root / "baseline-answers.jsonl"
     observed.write_text(
         "".join(
-            json.dumps(dict(id=i, prediction="yes" if i < correct else "no")) + "\n"
-            for i in range(100)
+            json.dumps(dict(id=i, prediction="yes" if i < correct else "no")) + "\n" for i in range(100)
         )
     )
     lock_path = root / ".atlas-autopilot/EVAL_LOCK.json"

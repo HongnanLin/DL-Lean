@@ -1,42 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="250" viewBox="0 0 1120 250" role="img" aria-labelledby="brand desc">
-  <title id="brand">DL-Lean</title>
-  <desc id="desc">Two runs score 50 percent on the same four questions. Run A gets the first two right. Run B gets the last two right.</desc>
-  <defs>
-    <linearGradient id="ink" x2="1" y2=".35">
-      <stop stop-color="#0d1831"/><stop offset=".58" stop-color="#11243d"/><stop offset="1" stop-color="#12394a"/>
-    </linearGradient>
-    <pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1.15" fill="#b3d4ee" opacity=".21"/>
-    </pattern>
-    <linearGradient id="mint" x2="1" y2="1">
-      <stop stop-color="#a5f9e4"/><stop offset="1" stop-color="#44dcb6"/>
-    </linearGradient>
-    <g id="ok">
-      <rect width="65" height="65" rx="12" fill="#62ecd0"/>
-      <path d="m18 33 10 10 19-22" fill="none" stroke="#0b3342" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g id="miss">
-      <rect x="1" y="1" width="63" height="63" rx="11" fill="#2d344a" stroke="#e79d97" stroke-width="2"/>
-      <path d="m22 22 21 21m0-21L22 43" fill="none" stroke="#ffaca0" stroke-width="5.5" stroke-linecap="round"/>
-    </g>
-  </defs>
-  <rect width="1120" height="250" rx="22" fill="url(#ink)"/>
-  <rect width="1120" height="250" rx="22" fill="url(#points)"/>
-  <g transform="translate(53 68)" fill="none" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M52 5 7 30l45 25 45-25Z" stroke="#89aaff" stroke-width="9"/>
-    <path d="m7 56 45 25 45-25" stroke="#c1d2ff" stroke-width="9"/>
-    <path d="m7 82 45 26 55-53" stroke="url(#mint)" stroke-width="10"/>
-  </g>
-  <text x="188" y="157" font-size="94" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#f6faff" letter-spacing="-4">DL-Lean</text>
-  <path d="M600 45v160" stroke="#7096bc" opacity=".55" stroke-width="1.8"/>
-  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" font-size="36" font-weight="bold" fill="#e8f3ff" text-anchor="middle">
-    <text x="654" y="99">A</text>
-    <text x="654" y="178">B</text>
-    <text x="1040" y="99">50%</text>
-    <text x="1040" y="178">50%</text>
-  </g>
-  <g transform="translate(696 53)">
-    <use href="#ok"/><use href="#ok" x="76"/><use href="#miss" x="152"/><use href="#miss" x="228"/>
-    <use href="#miss" y="79"/><use href="#miss" x="76" y="79"/><use href="#ok" x="152" y="79"/><use href="#ok" x="228" y="79"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="306" viewBox="0 0 960 306" role="img" aria-labelledby="t d">
+<title id="t">DL-Lean</title>
+<desc id="d">Two runs have 50% accuracy. A gets items 1 and 2 right. B gets items 3 and 4 right.</desc>
+<defs>
+<linearGradient id="surface" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#102a3c"/><stop offset=".65" stop-color="#0c1d2d"/><stop offset="1" stop-color="#142336"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="960" height="306" rx="20" fill="url(#surface)"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<g transform="translate(42 48)" stroke="#67efd0" stroke-width="5" stroke-linejoin="round" fill="none"><path d="M11 0H0V49H11 M43 0H54V49H43"/><path d="M12 24L23 35L43 13" stroke-linecap="round"/></g>
+<text x="112" y="95" fill="#f4f9ff" font-size="63" font-weight="760" text-anchor="start" letter-spacing="-2.8">DL-Lean</text>
+<text x="41" y="167" fill="#f4f9ff" font-size="36" font-weight="660" text-anchor="start" >Same score.</text>
+<text x="41" y="214" fill="#67efd0" font-size="33" font-weight="650" text-anchor="start" letter-spacing="-.9">All 4 outcomes flipped.</text>
+<text x="42" y="266" fill="#b1c6da" font-size="22" font-weight="450" text-anchor="start" >Compare predictions by ID</text>
+<path d="M438 40V270" stroke="#365063" stroke-width="1.6"/>
+<text x="554" y="56" fill="#b1c6da" font-size="19" font-weight="530" text-anchor="middle" >01</text>
+<g transform="translate(554 103)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#67efd0"/><path d="M-13 0l9 9L14 -11" stroke="#101f2e" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(554 174)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#382f38" stroke="#ffaf93" stroke-width="1.7"/><path d="M-10 -10L10 10 M10 -10L-10 10" stroke="#ffaf93" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<text x="625" y="56" fill="#b1c6da" font-size="19" font-weight="530" text-anchor="middle" >02</text>
+<g transform="translate(625 103)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#67efd0"/><path d="M-13 0l9 9L14 -11" stroke="#101f2e" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(625 174)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#382f38" stroke="#ffaf93" stroke-width="1.7"/><path d="M-10 -10L10 10 M10 -10L-10 10" stroke="#ffaf93" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<text x="696" y="56" fill="#b1c6da" font-size="19" font-weight="530" text-anchor="middle" >03</text>
+<g transform="translate(696 103)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#382f38" stroke="#ffaf93" stroke-width="1.7"/><path d="M-10 -10L10 10 M10 -10L-10 10" stroke="#ffaf93" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(696 174)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#67efd0"/><path d="M-13 0l9 9L14 -11" stroke="#101f2e" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<text x="767" y="56" fill="#b1c6da" font-size="19" font-weight="530" text-anchor="middle" >04</text>
+<g transform="translate(767 103)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#382f38" stroke="#ffaf93" stroke-width="1.7"/><path d="M-10 -10L10 10 M10 -10L-10 10" stroke="#ffaf93" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(767 174)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#67efd0"/><path d="M-13 0l9 9L14 -11" stroke="#101f2e" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<text x="490" y="113" fill="#f4f9ff" font-size="29" font-weight="700" text-anchor="middle" >A</text>
+<text x="870" y="114" fill="#f4f9ff" font-size="34" font-weight="700" text-anchor="middle" >50%</text>
+<text x="490" y="184" fill="#f4f9ff" font-size="29" font-weight="700" text-anchor="middle" >B</text>
+<text x="870" y="185" fill="#f4f9ff" font-size="34" font-weight="700" text-anchor="middle" >50%</text>
+<text x="870" y="56" fill="#b1c6da" font-size="19" font-weight="510" text-anchor="middle" >Accuracy</text>
+<path d="M528.5 218v7h122v-7" stroke="#ffaf93" stroke-width="2" fill="none" opacity=".8"/>
+<text x="589.5" y="262" fill="#ffaf93" font-size="22" font-weight="660" text-anchor="middle" >2 losses</text>
+<path d="M670.5 218v7h122v-7" stroke="#67efd0" stroke-width="2" fill="none" opacity=".8"/>
+<text x="731.5" y="262" fill="#67efd0" font-size="22" font-weight="660" text-anchor="middle" >2 wins</text>
+</g>
 </svg>

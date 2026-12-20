@@ -18,7 +18,7 @@ atlas-dl-lean --version
 atlas-dl-lean demo
 ```
 
-You can use `python -m atlas_dl_lean` in place of `atlas-dl-lean`. To install the wheel from [Releases](https://github.com/HongnanLin/DL-Lean/releases), use `python -m pip install ./atlas_dl_lean-0.2.2-py3-none-any.whl`. NumPy is the only runtime dependency for the examples. From a checkout, install `'.[images]'` for image hashing or `'.[torch]'` for PyTorch diagnostics.
+You can use `python -m atlas_dl_lean` in place of `atlas-dl-lean`. To install the wheel from [Releases](https://github.com/HongnanLin/DL-Lean/releases), use `python -m pip install ./atlas_dl_lean-1.0.1-py3-none-any.whl`. NumPy is the only runtime dependency for the prediction and statistics examples. From a checkout, install `'.[images]'` for image hashing or `'.[torch]'` for PyTorch diagnostics.
 
 ## Compare answers
 
@@ -65,6 +65,39 @@ The [synthetic comparison](../examples/video/paired.json) supplies a second set 
 
 For real comparisons, give every item a stable ID, a source-level `cluster_id`, and paired `ours` and `base` values. Include the complete family of named comparisons. DL-Lean uses 4,000 bootstrap draws by default, a two-sided cluster sign-flip test and Holm and Benjamini–Hochberg adjustments. A successful calculation does not imply a significant gain. In a registered project, `pairs` generates inputs from the frozen panel.
 
+## Record evaluations
+
+From a checkout with DL-Lean installed, try these standalone examples. Each creates a temporary project with synthetic inputs.
+
+```bash
+python examples/record_eval.py
+python examples/trial_budget.py
+python examples/cold_audit.py
+```
+
+- [Record a score](../examples/record_eval.py) with `atlas_dl_lean.record_eval`. It registers the protocol, freezes the evaluation inputs, tracks an attempt and gives your code a path to write predictions. On exit, the receipt counts one abstention in four and reports 0.75.
+- [Count attempts](../examples/trial_budget.py) with `atlas_dl_lean.track_eval` when you already have an evaluator. Record a finite metric before leaving the context. Use just one wrapper per attempt. The recorded panel digest associates trials with the comparison family. Failed and interrupted attempts still count.
+- [Prepare a review](../examples/cold_audit.py). The sample exports measured facts and a reply template. Its development marker remains visible and it cannot produce a formal decision.
+
+For an external command, run from the project root. Supply the existing panel and configuration, and choose a **new** output file that the command will create. This runs your local program. Only run trusted code.
+
+```bash
+atlas-dl-lean track-eval --project . \
+  --panel panel.jsonl --config config.json \
+  --metric scores.json#/accuracy -- python evaluate.py
+```
+
+For a family linked to `panel_sha256`, the effective number of tests is the larger of `k_claimed` and `k_ledger`. The declared count must cover every listed comparison. Missing comparisons are conservatively assigned p = 1 for adjustment. In the [worked example](../examples/trial_budget.py), the raw p-value is 2/256. With one reported comparison selected from 20 attempts, Holm gives 20 × 2/256 = 0.15625. Another attempt on the same panel invalidates the earlier statistical receipt. The ledger only knows about recorded trials. Multiple-testing adjustments alone cannot repair adaptive reuse of test data.
+
+### Which data support a claim?
+
+For new plans, set `arena_class` on every panel. The `greenhouse-guard` check uses the recorded access history.
+
+| Panel class | What it permits |
+| --- | --- |
+| `synthetic_or_dev` | Explore with a `[DEV_ONLY]` marker. The second round warns, a third is blocked. Development results cannot support primary or submission claims. |
+| `official_hard` | Provide a public HTTPS `dataset_source`, a `protocol_excerpt` with file, line and quote, and the exact `panel_sha256` and `evaluator_sha256` under `official`. Reviewers still need to check the provenance. |
+
 ## Split audit
 
 ```bash
@@ -72,6 +105,8 @@ atlas-dl-lean split-audit --split-a dev.jsonl --split-b test.jsonl --group-keys 
 ```
 
 Replace the paths and grouping key with your own. Check the underlying video, patient, document or other source as well as example IDs. Splitting clips from the same video across sets can leak content with no repeated query ID. The optional `--dhash` flag checks image similarity using Pillow. A clean audit only covers the supplied identifiers and representations.
+
+For three distinct splits, `shortcut-audit --train train.jsonl --dev dev.jsonl --test test.jsonl` examines label distributions and simple predictors. Treat alerts as leads to investigate. Use the check only on inputs you have permission to process at that stage.
 
 ## Numerical checks
 
@@ -83,6 +118,8 @@ atlas-dl-lean grad-check --fn model.py:method --shape '2,4'
 ```
 
 For recorded checks, `replay --name eq_check` instead uses the bounded expression evaluator. Give it three ordered `--input` arguments for the JSON specification, reference file and implementation. An example specification is `{"function":"method","reference":"reference","shapes":[[2,4]]}`. Replay exercises more than one shape and checks directional derivatives. A finite test of a small extracted kernel cannot prove equivalence of an entire model.
+
+For optional PyTorch checks, `atlas-dl-lean property-check --trusted-file examples/masked_property.py --require-mask` tests a small masked function over multiple shapes. The command imports the supplied Python file. [Inspect the example](../examples/masked_property.py) before running it.
 
 ## Training traces
 
@@ -144,7 +181,23 @@ atlas-dl-lean claims --project . --template
 atlas-dl-lean truth-check --project . --scope submission --preflight --out-bundle -
 ```
 
-Use `claims --bind` after linking each claim to its manuscript location, score, comparator and limitations. Only locally paired predictions support paired significance claims. `audit-history --project . --repair-plan` inventories missing evidence read-only. Old projects follow the same requirements.
+Use `claims --bind` after linking each claim to its manuscript location, score, comparator and limitations. Only locally paired predictions support paired significance claims. `audit-history --project . --repair-plan` inventories missing evidence read-only. Older unclassified plans keep their original checks. Review the draft from `benchmark --project . --upgrade-template` before adopting the new profile. Existing reviewed inputs remain subject to their original verification rules.
+
+## Independent review
+
+For a classified panel, generate a bundle for the exact phase you want to review. These commands assume a prepared project with its evidence files. For an offline walkthrough, use [the review example](../examples/cold_audit.py).
+
+```bash
+atlas-dl-lean cold-audit-pack --project . --scope submission
+atlas-dl-lean bounty-brief --project . --scope submission \
+  --target-id paper --input .atlas-autopilot/COLD_AUDIT_BUNDLE.json
+```
+
+Give a fresh independent reviewer the exact generated brief and only the frozen bundle. No agent is contacted by these commands. The reviewer tests three distinct objections against measured facts before giving a verdict. Each objection needs a JSON pointer, a reason, a proposed check and a disposition. A supported objection yields `FAIL`. An open question without a supported objection yields `UNVERIFIED`. All three must be refuted for `PASS`.
+
+A local format check with `cold-audit-pack --review reply.json` cannot certify the reviewer. After independent registration, run `atlas-dl-lean truth-check --project . --scope submission --target-id paper --out-bundle -`. Changes to the reviewed inputs require a fresh review. A scale review is bound to its own scope and target.
+
+**Novelty is a separate research judgment.** A project may omit the optional `novelty` record. The `scoop-check` diagnostic flags overlap for human review. It only contacts search providers with `--online`. Use public search terms. If the project freezes a snapshot, card and review, each must remain reproducible. Missing evidence, a stale review or an explicit veto can still block verification.
 
 ### Interpreting results
 

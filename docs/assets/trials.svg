@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="270" viewBox="0 0 960 270" role="img" aria-labelledby="t d">
+<title id="t">How trial count changes significance</title>
+<desc id="d">At one attempt the adjusted p is 0.007812. At twenty attempts it is 0.15625, exceeding 0.05.</desc>
+<defs>
+<linearGradient id="surface" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#102a3c"/><stop offset=".65" stop-color="#0c1d2d"/><stop offset="1" stop-color="#142336"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="960" height="270" rx="20" fill="url(#surface)"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="38" y="49" fill="#f4f9ff" font-size="27" font-weight="660" text-anchor="start" >Holm-adjusted p</text>
+<text x="915" y="49" fill="#b1c6da" font-size="20" font-weight="500" text-anchor="end" >Same 8 independent clusters</text>
+<path d="M216 81v130" stroke="#375162" stroke-width="1"/>
+<text x="216" y="239" fill="#b1c6da" font-size="20" font-weight="420" text-anchor="middle" >0</text>
+<path d="M386 81v130" stroke="#f7d989" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="386" y="239" fill="#f7d989" font-size="20" font-weight="650" text-anchor="middle" >α = 0.05</text>
+<path d="M556 81v130" stroke="#375162" stroke-width="1"/>
+<text x="556" y="239" fill="#b1c6da" font-size="20" font-weight="420" text-anchor="middle" >0.10</text>
+<path d="M726 81v130" stroke="#375162" stroke-width="1"/>
+<text x="726" y="239" fill="#b1c6da" font-size="20" font-weight="420" text-anchor="middle" >0.15</text>
+<path d="M896 81v130" stroke="#375162" stroke-width="1"/>
+<text x="896" y="239" fill="#b1c6da" font-size="20" font-weight="420" text-anchor="middle" >0.20</text>
+<text x="38" y="120" fill="#f4f9ff" font-size="23" font-weight="570" text-anchor="start" >1 attempt</text>
+<path d="M216 112H242.5608" stroke="#67efd0" stroke-width="8"/><circle cx="242.5608" cy="112" r="10" fill="#67efd0" stroke="#101f2e" stroke-width="2"/>
+<text x="262.5608" y="120" fill="#67efd0" font-size="24" font-weight="680" text-anchor="start" >0.007812</text>
+<text x="38" y="186" fill="#f4f9ff" font-size="23" font-weight="570" text-anchor="start" >20 attempts</text>
+<path d="M216 178H747.25" stroke="#ffaf93" stroke-width="8"/><circle cx="747.25" cy="178" r="10" fill="#ffaf93" stroke="#101f2e" stroke-width="2"/>
+<text x="767.25" y="186" fill="#ffaf93" font-size="24" font-weight="680" text-anchor="start" >0.15625</text>
+</g>
+</svg>

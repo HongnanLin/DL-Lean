@@ -4,7 +4,7 @@
 
 请在独立目录中试用。默认安装可离线执行复算，不含托管复审服务。
 
-本页使用 `atlas-dl-lean` 0.2.2。所有项目路径相对科研项目根目录。下列命令中的文件名是示例，正式运行要换成真实输入。命令生成的 JSON 草稿只能补充事实，不能充当观测。完整可运行的最小样例见 [panel_check.py](../examples/panel_check.py)。
+本页使用 `atlas-dl-lean` 1.0.1。所有项目路径相对科研项目根目录。下列命令中的文件名是示例，正式运行要换成真实输入。命令生成的 JSON 草稿只能补充事实，不能充当观测。完整可运行的最小样例见 [panel_check.py](../examples/panel_check.py)。
 
 ## 从源码安装
 
@@ -20,7 +20,34 @@ atlas-dl-lean --version
 atlas-dl-lean demo
 ```
 
-命令也可以写成 `python -m atlas_dl_lean`。从[版本页](https://github.com/HongnanLin/DL-Lean/releases)下载 wheel 后，用 `python -m pip install ./atlas_dl_lean-0.2.2-py3-none-any.whl` 安装。图像近重复检查可选装 `'.[images]'`，PyTorch 诊断可选装 `'.[torch]'`。
+命令也可以写成 `python -m atlas_dl_lean`。从[版本页](https://github.com/HongnanLin/DL-Lean/releases)下载 wheel 后，用 `python -m pip install ./atlas_dl_lean-1.0.1-py3-none-any.whl` 安装。图像近重复检查可选装 `'.[images]'`，PyTorch 诊断可选装 `'.[torch]'`。
+
+## 单独复算一份预测
+
+先用 `atlas-dl-lean demo --write-to demo-data` 导出数据，再运行下面的命令。已有这个目录时直接使用其中的文件。
+
+```bash
+atlas-dl-lean single-exact --plan demo-data/gold.jsonl \
+  --ours demo-data/a.jsonl
+```
+
+四题中两题正确，分数为 0.5。把最后一个路径换为 `demo-data/incomplete.jsonl` 验证漏行会以退出码 2 被拒绝。
+
+## 记录每次评测
+
+从源码根目录执行以下示例。每个示例都会创建临时项目，使用合成输入。
+
+```bash
+python examples/record_eval.py
+python examples/trial_budget.py
+python examples/cold_audit.py
+```
+
+1. [记录预测](../examples/record_eval.py)用 `record_eval` 冻结方案、登记访问和尝试次数，再交给评测程序写预测。四题中一题未作答，分数为 0.75。
+2. [尝试次数与显著性](../examples/trial_budget.py)用 `track_eval` 包住已有的评测程序。一次评测只包一层，失败与中断照样计数。按面板摘要关联统计文件，校正使用申报数与实际尝试数的较大值。漏报的比较按 p = 1 占位。若只报告 20 次中的一次，原始值 2/256 经过 Holm 校正得到 0.15625。
+3. [独立复核](../examples/cold_audit.py)只生成证据与回复模板。开发数据保留 `[DEV_ONLY]`，不能用于主表或正式投稿。
+
+新方案逐面板指定 `arena_class`。开发用 `synthetic_or_dev`，第二轮提醒，第三轮阻断。正式数据用 `official_hard`，须绑定公开来源、协议原文、面板和评测器摘要。详见[接入说明](recipes.zh-CN.md)。
 
 ## 视频评测
 
@@ -136,10 +163,12 @@ atlas-dl-lean replay --name ceiling_probe --input ceiling.json --input dev.jsonl
 
 ## 5. 采集与复算
 
-`registry` 输出当前实现支持的 16 种证书。`replay` 在本机复算一次。`certify` 还会登记成功的结果，按顺序绑定输入及内容指纹。一个面板有多种方法或种子时用 `--id` 区分。以下按依赖顺序列出 `--input`，每个文件用一次该选项。
+`registry` 输出当前实现支持的 18 种证书。`replay` 在本机复算一次。`certify` 还会登记成功的结果，按顺序绑定输入及内容指纹。一个面板有多种方法或种子时用 `--id` 区分。以下按依赖顺序列出 `--input`，每个文件用一次该选项。
 
 | `--name` | 有序输入 | 关键点 |
 |---|---|---|
+| `scoop_check` | 检索快照、候选卡、独立对照 | 可选的文献重合提示，供研究者判断 |
+| `shortcut_audit` | 训练集、开发集、评测集 | 标签分布、单个特征和简单预测器的表现 |
 | `eq_check` | 规格、参考实现、目标实现 | 按元素核对前向、方向导数与不同尺寸 |
 | `grad_check` | 规格、目标实现 | 梯度连通、遮罩与指定约束，形状和等价检查一致 |
 | `traincheck` | 步骤记录 | 至少前三步的训练状态和参数变化 |
@@ -229,3 +258,15 @@ atlas-dl-lean truth-check --project . --scope submission --target-id EXPERIMENT_
 - `review-id` 的 `--input` 可重复。复审需覆盖实际待核对内容。独立包不会读取本机对话记录。正式核验需使用可信的独立评审入口，核对目标、范围、证据版本、审核方和事件先后。旧版通过记录无法盖过同版后续反对意见，重叠或未完成的审阅不能擅自替代正式结论。
 - 通过独立安装运行正式复审时，由可信运行环境指定绝对路径 `ATLAS_PLATFORM_ROOT`，或同时指定 `ATLAS_AGENTS_DIR` 和 `CODEX_BRIDGE_DIR`。平台内置分发版按平台路径定位。不要指向待审项目自建的收件箱。文件哈希核对内容一致性，审批来源的可信度依赖平台存储和进程权限。
 - 检验直接读取非私密的普通项目文件，跳过项、读取失败和大文件限制在报告中可见。若输入在检查期间改变，须先等写入完成再核对。大型源码树建议显式运行完整检查。不要用目录扫描代替明确的输入和产物登记。
+
+## 独立复核
+
+新版正式复核只判断证据能否支持结论。可以省略 `novelty`。若主动纳入文献对照，重合风险供研究者判断，冻结的文件仍要完整可复算。已记录的明确否决继续有效。
+
+```bash
+atlas-dl-lean cold-audit-pack --project . --scope submission
+atlas-dl-lean bounty-brief --project . --scope submission \
+  --target-id paper --input .atlas-autopilot/COLD_AUDIT_BUNDLE.json
+```
+
+这两条命令只准备材料。通过可信平台把原始指令与冻结文件交给独立审查者。复核人先用证据逐一检验三项质疑，再给出判断。存在成立的质疑时判 `FAIL`，还有未决问题时判 `UNVERIFIED`，三项均被排除后才能判 `PASS`。材料、目标或范围变化时要重新核对。详见[完整操作与边界](recipes.zh-CN.md)。

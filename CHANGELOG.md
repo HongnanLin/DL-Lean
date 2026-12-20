@@ -1,5 +1,21 @@
 # Release notes · 版本记录
 
+## 1.0.1 · 2026-12-21
+
+- Record a real evaluation with `record_eval`, or wrap an existing evaluator with `track_eval`. The per-panel history includes failed and interrupted attempts and informs statistical corrections.
+- Separate development evidence from official comparisons. Check for shortcut predictors, training anomalies and mistakes in masked functions. The registry now has 18 replay checks.
+- Generate a compact review bundle that binds objections to measured facts. Literature overlap is advisory. Changes to frozen evidence, missing support and explicit vetoes still matter.
+- Replay supported 0.2.2 receipts against their original inputs. Older protocols retain their checks. See the [migration and usage guide](docs/guide.md#independent-review).
+- The [MIT + NO CLAUDE license](LICENSE) applies from this release. It excludes Anthropic and the parties defined in Section 2. Earlier tags retain their original terms.
+
+中文说明
+
+- 用 `record_eval` 记录一次评测，或用 `track_eval` 包住现有评测器。失败与中断按面板计数，并参与多重比较校正。
+- 区分开发数据和正式评测，新增数据捷径、训练异常、遮罩函数检查。注册表提供 18 项可复算检查。
+- 生成只含指定事实的复核材料。重合风险供研究者判断，过期证据、缺失依据或明确否决仍会影响核验。
+- 支持对照原始输入复算已知版本的 0.2.2 回执，旧方案继续按原要求核对。详见[接入指南](docs/guide.zh-CN.md)。
+- 自本版本起采用 [MIT + NO CLAUDE](LICENSE)，第 2 条排除 Anthropic 及条款列明的相关方。此前版本保留原许可。
+
 ## 0.2.2 · 2026-12-20
 
 - Python 3.10 now accepts the same UTC timestamps as newer versions in field evaluations. Whole seconds and one to six fractional digits are supported. The clock still requires an explicit `Z`.

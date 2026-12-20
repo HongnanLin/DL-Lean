@@ -4,13 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from atlas_dl_lean import (
-    evidence as ev,
-    training,
-    truth_check as tc,
-    obligations,
-    checks_l1_l2 as checks,
-)
+from atlas_dl_lean import evidence as ev, training, truth_check as tc, obligations, checks_l1_l2 as checks
 from atlas_dl_lean.tests import training_case
 
 

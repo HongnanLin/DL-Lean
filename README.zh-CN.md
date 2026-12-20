@@ -2,32 +2,37 @@
   <a href="README.md">English</a> · <strong>简体中文</strong>
 </p>
 
-# ![DL-Lean。A 答对前两题，B 答对后两题，两次准确率都是 50%。](docs/assets/dl-lean.svg)
+# ![DL-Lean。两次准确率都是 50%，B 比 A 改对两题，也改错两题。](docs/assets/dl-lean.zh-CN.svg)
 
-<p align="center"><strong>逐题核验，找出总分掩盖的变化。</strong></p>
 <p align="center">
-  <a href="docs/guide.zh-CN.md">使用手册</a> ·
+  <a href="#快速上手">上手</a> ·
+  <a href="docs/guide.zh-CN.md">使用指南</a> ·
   <a href="docs/validation.zh-CN.md">验证记录</a> ·
-  <a href="https://github.com/HongnanLin/DL-Lean/releases">下载版本</a> ·
-  <a href="https://github.com/HongnanLin/DL-Lean/issues/new/choose">提意见</a>
+  <a href="https://github.com/HongnanLin/DL-Lean/releases/tag/v1.0.1">v1.0.1</a> ·
+  <a href="LICENSE">MITNC-1.0</a>
 </p>
 
-两次准确率都是 **50%**，模型表现就没变吗？上图中，B 修正了 A 的两道错题，同时答错了 A 原来答对的两道题。只看平均分，四次变化全都看不见。
+**DL-Lean 帮你核对深度学习实验结论的依据。** 给它一份标准答案和两份预测，就能按样本 ID 对齐，重算分数，数清改对、改错了多少题。你也可以检查训练中哪些参数真的更新了，记录每次评测，再从论文表格追溯到原始结果。
 
-DL-Lean 是一个用于核验深度学习实验的 Python 工具包。它按 ID 对齐预测，复算得分，检查数据划分与训练轨迹，还能把论文里的数字追溯到原始证据。核心功能在本地用 NumPy 运行，无需 GPU、平台账号或模型下载。
+核心功能在 Linux 或 WSL 上使用 Python 3.10+ 和 NumPy 即可运行。下面的例子只用 CPU 和合成数据。
 
-## 用四道题试一遍
+## 快速上手
 
-在 Linux 或 WSL 下使用 Python 3.10 及以上版本。可以直接[下载安装包](https://github.com/HongnanLin/DL-Lean/releases/latest)，也可以用 Git 在独立环境中安装。
+从发布页下载 [wheel 安装包](https://github.com/HongnanLin/DL-Lean/releases/download/v1.0.1/atlas_dl_lean-1.0.1-py3-none-any.whl)，或在有 Git 的环境里直接运行下面的命令。
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 repo=https://github.com/HongnanLin
 python -m pip install \
-  "git+$repo/DL-Lean.git@v0.2.2"
+  "git+$repo/DL-Lean.git@v1.0.1"
 atlas-dl-lean demo
 ```
+
+先看 **`decision_flips: 4`**。两次都答对了两题，但答对的是完全不同的两题。示例还故意删去一行预测，DL-Lean 会拒绝这份文件，防止分母悄悄变化。
+
+<details>
+<summary>展开查看完整输出</summary>
 
 ```json
 {
@@ -42,11 +47,11 @@ atlas-dl-lean demo
 }
 ```
 
-示例还故意删掉一条预测。DL-Lean 会拒绝这次比较，避免漏掉的样本悄悄改变分母。
+</details>
 
 ## 换成自己的预测
 
-把示例导出到一个**尚不存在**的目录，再换成自己的答案和预测。三个 JSONL 文件使用同一组 ID，每行一条记录。
+把示例写入一个**尚不存在的目录**，再从文件复算一次。
 
 ```bash
 atlas-dl-lean demo --write-to demo-data
@@ -56,39 +61,55 @@ atlas-dl-lean paired-exact \
   --rival demo-data/a.jsonl
 ```
 
-| 文件 | 一条记录 | 含义 |
+把下面三份 JSON Lines 文件换成自己的数据。每个 ID 在每份文件里各出现一次。
+
+| 文件 | 第一行 | 用途 |
 | --- | --- | --- |
-| `gold.jsonl` | `{"id":1,"label":"yes"}` | 固定的参考答案 |
-| `a.jsonl` | `{"id":1,"prediction":"yes"}` | 基线模型 |
-| `b.jsonl` | `{"id":1,"prediction":"no"}` | 候选模型 |
+| `gold.jsonl` | `{"id":1,"label":"yes"}` | 标准答案 |
+| `a.jsonl` | `{"id":1,"prediction":"yes"}` | 基线 |
+| `b.jsonl` | `{"id":1,"prediction":"no"}` | 新方法 |
 
-未作答的题保留 `"prediction": null`。缺失或重复的 ID 都会使比较失败。要检查回答是否逐字一致，在两份预测中都提供 `raw`。缺少原文时，逐字一致率返回 `null`。
+没作答也保留这一行，写成 `"prediction": null`。ID 缺失或重复都会报错。要核对逐字一致率，两边都要保留 `raw` 原文，否则该项显示为 `null`。
 
-## 从研究问题选检查项
+只有一份预测时可以用 [`single-exact`](docs/guide.zh-CN.md#单独复算一份预测)。做视频定位或高光检测，可以直接试[四条视频查询的例子](docs/guide.zh-CN.md#视频评测)。
 
-| 想查什么 | 推荐入口 |
+## 多试几次，结论会变吗？
+
+假设选中的方法在 8 个相互独立的样本组上全赢。对每组差值做正负翻转，一共有 256 种组合，只有全正和全负同样极端。双侧检验得到的原始 p 值为 **0.0078125**。
+
+如果你在同一份数据上试了 20 个配置，只报告其中一个，预测文件本身并没有变化。把尝试次数计入多重比较校正，结论就变了。
+
+![Holm 校正后的 p 值从一次尝试的 0.007812 升到二十次尝试的 0.15625，越过 0.05。](docs/assets/trials.zh-CN.svg)
+
+按 0.05 的阈值，这次领先已不足以支持显著性结论。在源码目录运行 [`python examples/trial_budget.py`](examples/trial_budget.py) 就能复现两行结果。[查看尝试次数的计算方式](docs/guide.zh-CN.md#记录每次评测)
+
+## 按问题选择检查
+
+| 你想知道什么 | 从这里开始 |
 | --- | --- |
-| 公式写进代码后，前向值或梯度变了吗？ | [数值与梯度](docs/guide.zh-CN.md#数值与梯度) · `eq-check`、`grad-check` |
-| 训练时，该更新的参数真的更新了吗？ | [训练轨迹](docs/guide.zh-CN.md#可训练方法) · `traincheck` |
-| 训练集和测试集有没有共享来源？ | [划分检查](docs/guide.zh-CN.md#划分检查) · `split-audit` |
-| 同一视频下多条查询放在一起算，提升还成立吗？ | [配对统计](docs/guide.zh-CN.md#面板与对照) · `stats-check` |
-| 视频定位和高光检测的指标能否复现？ | [视频评测](docs/guide.zh-CN.md#视频评测) · `temporal-mr`、`temporal-hl` |
-| 论文里的数字能追溯到原始预测吗？ | [证据核对](docs/guide.zh-CN.md#放量前与投稿前分别查什么) · `certify`、`claims`、`truth-check` |
+| 开发集结果能放进主表吗？ | [面板规则](docs/guide.zh-CN.md#记录每次评测) · `greenhouse-guard` |
+| 实现和公式一致吗？ | [数值与梯度](docs/guide.zh-CN.md#数值与梯度) · `eq-check`、`grad-check`、`property-check` |
+| 哪些参数真的更新了？ | [训练记录](docs/guide.zh-CN.md#可训练方法) · `traincheck` |
+| 重复样本或数据捷径能解释得分吗？ | [数据检查](docs/guide.zh-CN.md#划分检查) · `split-audit`、`shortcut-audit` |
+| 同一视频里的多条查询如何统计？ | [按视频分组](docs/guide.zh-CN.md#视频评测) · `stats-check` |
+| 论文中的数字能追溯到原始证据吗？ | [主张与复审](docs/guide.zh-CN.md#独立复核) · `claims`、`cold-audit-pack`、`truth-check` |
 
-用 `atlas-dl-lean registry` 查看全部 16 种复算检查。[完整示例](examples/panel_check.py) 展示了为什么分数已经复算通过，缺少校准证据仍会阻止放量。
+`atlas-dl-lean registry` 列出 18 种可复算的检查及输入顺序。[完整面板示例](examples/panel_check.py) 演示了为什么 8 项检查全过，仍需补齐官方基线校准。
 
-## 验证过什么
+## 已经验证了什么？
 
-- **QVHighlights** · 用官方示例预测复算 1,550 条验证集查询，90 个定位与高光汇总指标全部与官方公布精度一致。
-- **GSM8K** · 对 1,319 个官方答案和 4,096 条生成字符串逐项核对，解析结果与参考实现一致。
-- **开发测试** · 9 个有效样例全部通过，30 个故意出错的样例全部被拦截。它们只覆盖已知的错误类型。
+- [QVHighlights](docs/validation/qvhighlights.json) · 复算 1,550 条验证查询，84 个视频定位指标、6 个高光指标均在参考报告的显示精度下吻合。
+- [GSM8K](docs/validation/gsm8k.json) · 1,319 份官方答案与 4,096 条生成文本的答案提取结果均与参考实现一致。
+- [开发测试](docs/validation/development.json) · 接受 9 份正常输入，拒绝 30 份故意破坏的输入。
 
-[验证记录](docs/validation.zh-CN.md) 给出了数据版本、结果与复跑命令。上述数字衡量评测实现是否一致，不代表新模型成绩。
+这些对照检验评分器和具体的已知错误。[验证记录](docs/validation.zh-CN.md) 给出了输入来源、复现命令和适用范围。
 
-## 适用范围与反馈
+DL-Lean 只能核对已记录的证据。它无法观察未登记的试验，也无法证明任意输入下的正确性。文献重合只作提示，**创新性由研究者判断**。正式复核仍需独立审查者与可信回执。工具用 Python 编写，无需安装 Lean 定理证明器。
 
-DL-Lean 只检查实际给出的输入和证据，不能证明任意输入下程序都正确，也不能判断研究创新性。项目名来自对小型可复算检查的兴趣，代码使用 Python，不依赖 Lean 证明助手。正式复审结论另需接入可信的独立复审系统。
+## 许可与反馈
 
-可以[咨询用法](https://github.com/HongnanLin/DL-Lean/issues/new?template=03-question.md)、[报告误判](https://github.com/HongnanLin/DL-Lean/issues/new?template=01-check.yml)，也可以[建议新的检查项](https://github.com/HongnanLin/DL-Lean/issues/new?template=02-idea.yml)。中英文都可以，请使用合成数据。
+从 v1.0.1 起，源码按 [MIT + NO CLAUDE 1.0](LICENSE)（`LicenseRef-MITNC-1.0`）提供。第 2 条排除 Anthropic 及条款列明的相关方。该条也规定了再分发和独立使用的条件。先前发布的版本保留原许可。
 
-[参与贡献](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [MIT 许可证](LICENSE)
+[报告复算差异](https://github.com/HongnanLin/DL-Lean/issues/new?template=01-check.yml) · [建议新检查](https://github.com/HongnanLin/DL-Lean/issues/new?template=02-idea.yml) · [使用提问](https://github.com/HongnanLin/DL-Lean/issues/new?template=03-question.md) · [参与贡献](CONTRIBUTING.md) · [版本记录](CHANGELOG.md)
+
+欢迎中英文反馈。请用能复现问题的最小合成数据。

@@ -4,15 +4,15 @@
 
 The reference checks below compare **evaluators** using existing or synthetic predictions. They do not establish model quality, novelty or general error-detection rates. The reports contain aggregates and input digests. Public datasets, third-party code and model weights are separate.
 
-## Tested environments for 0.2.2
+## Tested environments for 1.0.1
 
-| Linux, CPU | NumPy | What ran |
+| Linux, CPU | NumPy | Tests passed |
 | --- | --- | --- |
-| Python 3.10.21 | 1.24.0 | Core suite and installed wheel, including timestamps and evidence files |
-| Python 3.12.3 | 1.26.4 | Core suite |
-| Python 3.13.2 | 2.2.6 | Full suite with PyTorch 2.8.0+cpu, 168 tests and 269 subtests passed |
+| Python 3.10.21 | 1.24.0 | 217 core tests |
+| Python 3.12.3 | 1.26.4 | 217 core tests |
+| Python 3.13.2 | 2.2.6 | 238 tests and 358 subtests with PyTorch 2.8.0+cpu |
 
-The two core runs each passed 160 tests. The optional PyTorch integration module and a separate PyTorch check were skipped on those two interpreters. The full run had no skips.
+The first two runs used unittest discovery and skipped 15 optional checks each. The third ran pytest with CPU PyTorch and had no skips. Test counts differ with optional modules and collection methods. The [trial example](../examples/trial_budget.py) and both README outputs are checked against code. The 1.0.1 runs also reproduced the development, gradient and statistical reports below. The external dataset comparisons are retained from earlier validation and identified by input digest.
 
 ## Reference comparisons
 

@@ -28,12 +28,8 @@ class StrictRuntime(unittest.TestCase):
 
         with TemporaryDirectory() as tmp, patch.dict(os.environ, {}, clear=True):
             platform = Path(tmp).resolve()
-            expected = tuple(
-                platform / ".runtime/webapp" / d for d in ("atlas-agents", "codex-bridge")
-            )
-            with patch.object(
-                review, "__file__", str(platform / "src/atlas_dl_lean/review_events.py")
-            ):
+            expected = tuple(platform / ".runtime/webapp" / d for d in ("atlas-agents", "codex-bridge"))
+            with patch.object(review, "__file__", str(platform / "src/atlas_dl_lean/review_events.py")):
                 with self.assertRaisesRegex(ValueError, "trusted ATLAS_PLATFORM_ROOT"):
                     review.receipt_roots()
                 with patch.dict(os.environ, ATLAS_PLATFORM_ROOT="relative"):
@@ -44,9 +40,7 @@ class StrictRuntime(unittest.TestCase):
                 with patch.dict(os.environ, ATLAS_AGENTS_DIR=str(platform)):
                     with self.assertRaisesRegex(ValueError, "both inboxes"):
                         review.receipt_roots()
-            with patch.object(
-                review, "__file__", str(platform / "tools/atlas_dl_lean/review_events.py")
-            ):
+            with patch.object(review, "__file__", str(platform / "tools/atlas_dl_lean/review_events.py")):
                 self.assertEqual(review.receipt_roots(), expected)
 
     def setUp(self):
@@ -81,10 +75,7 @@ class StrictRuntime(unittest.TestCase):
 
     def test_help_and_registry(self):
         for args in (["--help"], ["stats-check", "--help"]):
-            with (
-                self.assertRaises(SystemExit) as ctx,
-                contextlib.redirect_stdout(io.StringIO()) as out,
-            ):
+            with self.assertRaises(SystemExit) as ctx, contextlib.redirect_stdout(io.StringIO()) as out:
                 cli.main(args)
             self.assertEqual(ctx.exception.code, 0)
             self.assertIn("95%", out.getvalue())
@@ -96,7 +87,7 @@ class StrictRuntime(unittest.TestCase):
         )
 
     def test_hidden_and_private_paths(self):
-        path = self.write("experiments/example_single_token/src/measure.py", "pass")
+        path = self.write("experiments/example_baseline_single_token/src/measure.py", "pass")
         self.assertEqual(ev.local(self.p, path), path)
         # Only strings, never real sensitive files.
         for name in (
@@ -126,14 +117,12 @@ class StrictRuntime(unittest.TestCase):
         self.assertEqual(result["cases"][1]["shapes"], [[2, 5]])
         self.assertEqual(result["status"], "fail")
         self.assertEqual(
-            l1.run_eq_check(
-                f, f, shapes=[[2, 4]], shape_cases=[[[1, 1]]], backend="numpy", n_trials=6
-            )["status"],
+            l1.run_eq_check(f, f, shapes=[[2, 4]], shape_cases=[[[1, 1]]], backend="numpy", n_trials=6)[
+                "status"
+            ],
             "pass",
         )
-        self.assertEqual(
-            l1.run_eq_check(f, f, shapes=[[2, 256]], backend="numpy")["status"], "warn"
-        )
+        self.assertEqual(l1.run_eq_check(f, f, shapes=[[2, 256]], backend="numpy")["status"], "warn")
 
     def test_elementwise_tolerance_and_live_view(self):
         import numpy as np
@@ -144,13 +133,11 @@ class StrictRuntime(unittest.TestCase):
         def bad(x):
             return np.array([1e9, 1.0])
 
+        self.assertEqual(l1.run_eq_check(ref, bad, shapes=[[2, 2]], backend="numpy")["status"], "fail")
         self.assertEqual(
-            l1.run_eq_check(ref, bad, shapes=[[2, 2]], backend="numpy")["status"], "fail"
-        )
-        self.assertEqual(
-            l1.run_grad_check(
-                lambda x: x[:, 1:], input_shape=[2, 3], masked_slices=[0], backend="numpy"
-            )["status"],
+            l1.run_grad_check(lambda x: x[:, 1:], input_shape=[2, 3], masked_slices=[0], backend="numpy")[
+                "status"
+            ],
             "pass",
         )
         self.assertEqual(
@@ -188,10 +175,7 @@ class StrictRuntime(unittest.TestCase):
 
     def test_trajectory_is_mandatory_and_ordered(self):
         step = dict(
-            grad_norm=2,
-            main_loss=3.0,
-            trainable_params_changed_count=1,
-            frozen_params_max_delta=0.0,
+            grad_norm=2, main_loss=3.0, trainable_params_changed_count=1, frozen_params_max_delta=0.0
         )
         rows = [dict(step, step=i) for i in range(1, 5)]
         path = self.write("trace.json", step)
@@ -224,15 +208,11 @@ class StrictRuntime(unittest.TestCase):
         ):
             with self.subTest(case=label):
                 self.assertEqual(l1.run_eval_mutate(parser)["status"], expected)
-        self.assertEqual(
-            l1.run_eval_mutate(scan_files=[str(self.p / "missing.py")])["status"], "fail"
-        )
+        self.assertEqual(l1.run_eval_mutate(scan_files=[str(self.p / "missing.py")])["status"], "fail")
         self.assertEqual(l1.run_eval_mutate(scan_dir=str(self.p))["status"], "fail")
 
     def test_bounded_native_replay_and_source_drift(self):
-        spec = self.write(
-            "spec.json", dict(reference="reference", function="method", shapes=[[2, 4]])
-        )
+        spec = self.write("spec.json", dict(reference="reference", function="method", shapes=[[2, 4]]))
         ref = self.write("ref.py", "def reference(x): return (x + 1) * 2\n")
         imp = self.write("impl.py", "def method(x): return x * 2 + 2\n")
         self.certificate("eq_check", [spec, ref, imp])
@@ -255,9 +235,7 @@ class StrictRuntime(unittest.TestCase):
 
     def test_source_aliases_and_additive_group_keys(self):
         def audit(a, b, **kw):
-            return l3.run_split_audit(
-                self.write("dev.json", [a]), self.write("test.json", [b]), **kw
-            )
+            return l3.run_split_audit(self.write("dev.json", [a]), self.write("test.json", [b]), **kw)
 
         a = dict(id=1, source_video="abc", family="p")
         for b in (
@@ -272,9 +250,7 @@ class StrictRuntime(unittest.TestCase):
         self.assertEqual(audit(a, b, group_keys=["family"])["status"], "fail")
         self.assertEqual(audit(a, dict(b, id=3), group_keys=["family"])["status"], "pass")
         self.assertEqual(
-            audit(dict(id="a", vid="abcdefghijk_0_150"), dict(id="b", vid="abcdefghijk_150_300"))[
-                "status"
-            ],
+            audit(dict(id="a", vid="abcdefghijk_0_150"), dict(id="b", vid="abcdefghijk_150_300"))["status"],
             "fail",
         )
         self.assertEqual(audit(dict(id="a"), dict(id="b"), check_dhash=True)["status"], "fail")
@@ -365,8 +341,7 @@ class StrictRuntime(unittest.TestCase):
         self.assertEqual(result["files_scanned"], 403)
         self.assertEqual(result["discovery_skipped"]["dependency_directories"], 3)
         self.assertEqual(
-            [Path(x["file"]).name for x in result["findings"] if x["severity"] == "fail"],
-            ["local.py"],
+            [Path(x["file"]).name for x in result["findings"] if x["severity"] == "fail"], ["local.py"]
         )
         self.assertEqual(l1.scan_scripts_static(files=[third])["status"], "fail")
         self.assertEqual(l1.scan_scripts_static(files=[])["status"], "fail")
@@ -391,19 +366,10 @@ class StrictRuntime(unittest.TestCase):
         self.lines("logs/steps.jsonl", [dict(step=1, metrics=dict(accuracy=0.6))])
         self.assertEqual(inventory(self.p)["status"], "pass")
         path = "logs/other.jsonl"
-        result = self.lines(
-            path, [dict(step=2, status="running"), dict(status="completed", accuracy=0.1)]
-        )
+        result = self.lines(path, [dict(step=2, status="running"), dict(status="completed", accuracy=0.1)])
         self.write(
             board,
-            {
-                "arms": [
-                    entry,
-                    {},
-                    dict(metric_source="gone.json#x"),
-                    dict(entry, artifact_sha256="0" * 64),
-                ]
-            },
+            {"arms": [entry, {}, dict(metric_source="gone.json#x"), dict(entry, artifact_sha256="0" * 64)]},
         )
         self.write(manifest, dict(omissions=[dict(path=path, reason="debug only")]))
         found = inventory(self.p)
@@ -413,8 +379,7 @@ class StrictRuntime(unittest.TestCase):
         self.assertEqual(found["sample_unaccounted"], [path])
         self.write(board, {"arms": [entry]})
         self.write(
-            manifest,
-            dict(omissions=[dict(path=path, reason="debug only", sha256=ev.digest(result))]),
+            manifest, dict(omissions=[dict(path=path, reason="debug only", sha256=ev.digest(result))])
         )
         self.assertEqual(inventory(self.p)["status"], "pass")
         self.lines(path, [dict(status="completed", accuracy=0.2)])
@@ -445,17 +410,11 @@ class StrictRuntime(unittest.TestCase):
         ident = "ParamMute-Static_0.3/dev"
         file = self.write(
             "scores.json",
-            {
-                "arms": {ident: {"面板#%": {"~1": [{"a.b": 0.45}]}}},
-                "simple": [{"x": 0.74}],
-                "": {"": 3},
-            },
+            {"arms": {ident: {"面板#%": {"~1": [{"a.b": 0.45}]}}}, "simple": [{"x": 0.74}], "": {"": 3}},
         )
 
         def metric(key, score=0.45):
-            return dict(
-                metric_source="scores.json#" + key, artifact_sha256=ev.digest(file), score=score
-            )
+            return dict(metric_source="scores.json#" + key, artifact_sha256=ev.digest(file), score=score)
 
         pointer = metric_pointer("arms", ident, "面板#%", "~1", 0, "a.b")
         self.assertIn("0.3~1dev", pointer)
@@ -581,8 +540,7 @@ class StrictRuntime(unittest.TestCase):
         (self.p / "other").symlink_to(self.p / "partial", target_is_directory=True)
         sample = self.write("partial/evaluator.py", "def measure(): return 4\n")
         self.write(
-            "partial/.atlas-autopilot/EVAL_LOCK.json",
-            dict(files={"evaluator.py": ev.digest(sample)}),
+            "partial/.atlas-autopilot/EVAL_LOCK.json", dict(files={"evaluator.py": ev.digest(sample)})
         )
         self.write("unregistered/AGENTS.md", "unregistered")
         names = history.discover(self.p)
@@ -605,14 +563,10 @@ class StrictRuntime(unittest.TestCase):
         gold = self.lines(
             "segments", [dict(qid=0, duration=60, relevant_windows=[[0, 10], [10, 40], [10, 41]])]
         )
-        pred = self.lines(
-            "candidate", [dict(qid=0, pred_relevant_windows=[[0, 10, 0.5], [0, 70, 0.7]])]
-        )
+        pred = self.lines("candidate", [dict(qid=0, pred_relevant_windows=[[0, 10, 0.5], [0, 70, 0.7]])])
         r = temporal.score(gold, pred)
         self.assertEqual(r["queries_outside_duration"], 1)
-        self.assertEqual(
-            {k: t["n"] for k, t in r["ranges"].items()}, dict(short=1, middle=1, long=1)
-        )
+        self.assertEqual({k: t["n"] for k, t in r["ranges"].items()}, dict(short=1, middle=1, long=1))
         self.assertEqual(r["ranges"]["short"]["metrics"]["R1@0.5"], 1)
         self.assertEqual(r["ranges"]["middle"]["metrics"]["R1@0.5"], 0)
         self.lines("segments", [dict(qid=0, relevant_windows=[[0, 1]])])
@@ -624,11 +578,7 @@ class StrictRuntime(unittest.TestCase):
 
     def test_saliency_ties_padding_and_bad_votes(self):
         ref = dict(
-            qid=4,
-            duration=6,
-            vid="x",
-            relevant_clip_ids=[0, 2],
-            saliency_scores=[[4, 0, 0], [2, 2, 2]],
+            qid=4, duration=6, vid="x", relevant_clip_ids=[0, 2], saliency_scores=[[4, 0, 0], [2, 2, 2]]
         )
         item = dict(qid=4, vid="x", pred_saliency_scores=[-1, -1])
         gold = self.lines("clips.jsonl", [ref])
@@ -673,9 +623,7 @@ class StrictRuntime(unittest.TestCase):
         self.lines("new", [dict(id=i, prediction="F" if i == 0 else "T") for i in range(4)])
         self.lines("old", [dict(id=i, prediction="T" if i == 0 else "F") for i in range(4)])
         score = ev.recompute("paired_exact", [self.p / k for k in ("panel", "new", "old")])
-        self.assertEqual(
-            (score["counts"]["win"], score["delta"], score["denominator"]), (3, -0.5, 12)
-        )
+        self.assertEqual((score["counts"]["win"], score["delta"], score["denominator"]), (3, -0.5, 12))
         spec = ob.pairs(self.p, panel)
         ob.verify_pairs(self.p, v, panel, spec)
         stats = l3.run_stats_check(self.write("spec", spec))["comparisons"][0]
@@ -744,12 +692,8 @@ class StrictRuntime(unittest.TestCase):
             self.assertEqual(ref.prepare_gsm("panel", src, out)["n"], 2)
             with self.assertRaises(FileExistsError):
                 ref.prepare_gsm("panel", src, out)
-            self.assertEqual(
-                [json.loads(line) for line in out.read_text().splitlines()], clean[::-1]
-            )
-            raw = self.lines(
-                "responses", [dict(id=1, raw="unanswered"), dict(id=0, raw="#### 1,200")]
-            )
+            self.assertEqual([json.loads(line) for line in out.read_text().splitlines()], clean[::-1])
+            raw = self.lines("responses", [dict(id=1, raw="unanswered"), dict(id=0, raw="#### 1,200")])
             prepared = self.p / "items"
             result = ref.prepare_gsm("answers", raw, prepared)
             self.assertEqual(result["sha256"], ev.digest(prepared))
@@ -769,9 +713,7 @@ class StrictRuntime(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     ref.check(gsm, self.lines("changed", [dict(clean[0], **variant), clean[1]]))
         self.assertEqual(ref.identify("GSM8K", "test", "exact"), gsm)
-        self.assertEqual(
-            ref.identify("QVHighlights", "validation", "temporal_hl"), "qvhighlights-val-hl"
-        )
+        self.assertEqual(ref.identify("QVHighlights", "validation", "temporal_hl"), "qvhighlights-val-hl")
         self.assertIsNone(ref.identify("QVHighlights", "training subset", "temporal_mr"))
         with self.assertRaises(ValueError):
             ref.identify("QVHighlights", "val", "mean")

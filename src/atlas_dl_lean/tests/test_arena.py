@@ -68,10 +68,7 @@ class Anchors(unittest.TestCase):
         f = self.f
         path = f.d / "RESULTS_BOARD.json"
         doc = json.loads(path.read_bytes())
-        for metadata in (
-            dict(backbone_id="variant"),
-            dict(ci_type="paired", ci95_low=0.1, ci95_high=0.2),
-        ):
+        for metadata in (dict(backbone_id="variant"), dict(ci_type="paired", ci95_low=0.1, ci95_high=0.2)):
             with self.subTest(metadata=metadata):
                 ev.atomic(path, dict(arms=[dict(doc["arms"][0], **metadata)]))
                 self.assertIn("results", ob.inspect(f.p)["missing"])
@@ -126,8 +123,7 @@ class Anchors(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "predictions reused"):
             bind()
         lines(
-            f.p / "other-answers",
-            [dict(id=i, prediction="yes" if i >= 50 else "no") for i in range(100)],
+            f.p / "other-answers", [dict(id=i, prediction="yes" if i >= 50 else "no") for i in range(100)]
         )
         tc.certify(f.p, "single_exact", ["calibration-set.jsonl", "other-answers"], "second-run")
         entry["check_id"] = "second-run"
@@ -157,13 +153,10 @@ class Anchors(unittest.TestCase):
     def test_historical_two_point_threshold_cannot_relax_one_and_a_half(self):
         doc = json.loads((self.f.d / "HARNESS_LOCK.json").read_bytes())
         for gap, ok in ((1.49, True), (1.5, True), (1.51, False), (1.999, False)):
-            checked = tc.calibration_metadata(
-                dict(doc, max_gap_pp=2, measured_score=0.5 + gap / 100)
-            )
+            checked = tc.calibration_metadata(dict(doc, max_gap_pp=2, measured_score=0.5 + gap / 100))
             self.assertEqual(checked["status"] == "declared", ok, checked)
         self.assertEqual(
-            tc.calibration_metadata(dict(doc, max_gap_pp=0.5, measured_score=0.51))["status"],
-            "fail",
+            tc.calibration_metadata(dict(doc, max_gap_pp=0.5, measured_score=0.51))["status"], "fail"
         )
 
     def test_unbound_zero_degradation_claim_blocked(self):
@@ -198,18 +191,14 @@ class Arena(unittest.TestCase):
             mode="gated",
         )
         self.probe = dict(
-            self.header,
-            schema=arena.SPECS["ceiling_probe"],
-            probe_kind="always_on",
-            elapsed_seconds=899,
+            self.header, schema=arena.SPECS["ceiling_probe"], probe_kind="always_on", elapsed_seconds=899
         )
         self.shift = dict(
             self.header,
             schema=arena.SPECS["template_shift"],
             seen_templates=["seen {input}"],
             unseen=[
-                dict(template=f"{k} {{input}}", name=k, source="Benchmark appendix")
-                for k in ("A", "B")
+                dict(template=f"{k} {{input}}", name=k, source="Benchmark appendix") for k in ("A", "B")
             ],
         )
 
@@ -274,8 +263,7 @@ class Arena(unittest.TestCase):
         self.pred("upper", 72, fire=70)
         decision = self.shift_check()
         self.assertEqual(
-            (decision["status"], decision["unseen_count"], decision["worst_score_pp"]),
-            ("pass", 2, 60),
+            (decision["status"], decision["unseen_count"], decision["worst_score_pp"]), ("pass", 2, 60)
         )
         self.assertTrue(decision["low_activation"])
         self.pred("upper", 100, fire=69)
@@ -293,17 +281,12 @@ class Arena(unittest.TestCase):
         )
         rival = lines(
             self.p / "rival",
-            [
-                dict(id=i, prediction="yes" if i >= 50 else "no", raw=str(i) + " ")
-                for i in range(100)
-            ],
+            [dict(id=i, prediction="yes" if i >= 50 else "no", raw=str(i) + " ") for i in range(100)],
         )
         proof = ev.recompute("paired_exact", [self.panel, ours, rival])
         self.assertEqual(proof["delta"], 0)
         agreement = proof["zero_degradation_audit"]
-        self.assertEqual(
-            (agreement["decision_flips"], agreement["raw_text_identical_rate"]), (100, 0)
-        )
+        self.assertEqual((agreement["decision_flips"], agreement["raw_text_identical_rate"]), (100, 0))
         self.assertFalse(agreement["exact_text_zero_diff"])
         entry = dict(neighbor="A", relation="tie", direction="higher", shown=0, agreement=agreement)
         statements._statement(
@@ -373,12 +356,8 @@ class Arena(unittest.TestCase):
                 file.write_bytes(old)
 
     def test_ci_units_direction_and_correlated_samples(self):
-        grouped = dict(
-            name="A", n_clusters=2, n_items=4, observed_diff=-0.1, cluster_ci95=[-0.15, 0]
-        )
-        single = dict(
-            name="B", n_clusters=4, n_items=4, observed_diff=-0.2, cluster_ci95=[-0.25, -0.05]
-        )
+        grouped = dict(name="A", n_clusters=2, n_items=4, observed_diff=-0.1, cluster_ci95=[-0.15, 0])
+        single = dict(name="B", n_clusters=4, n_items=4, observed_diff=-0.2, cluster_ci95=[-0.25, -0.05])
         results = dict(comparisons=[single, grouped])
         arm = dict(ci_type="paired_clustered", ci_against="A", ci95_low=-15, ci95_high=0)
         panel = dict(unit="percent", direction="lower")
@@ -425,9 +404,7 @@ class Arena(unittest.TestCase):
         model.write_text("def block(self, x, residual):\n    " + "\n    ".join(code) + "\n")
         lock[model.name] = ev.digest(model)
         audit = dict(
-            file=model.name,
-            placement="before_norm",
-            rationale="bind source order in a small fixture",
+            file=model.name, placement="before_norm", rationale="bind source order in a small fixture"
         )
         for i, name in enumerate(("hook", "normalization", "residual")):
             audit[name] = dict(line=i + 2, quote=code[i])

@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from atlas_dl_lean import cli, comparison_protocol as protocol, evidence
+from atlas_dl_lean import cli, comparison_protocol as protocol, evidence, track_eval
 
 
 def command(*args, expect=0):
@@ -37,6 +37,7 @@ def run(root):
     panel = plan["panels"]["primary"]
     panel.update(
         dataset="example",
+        arena_class="synthetic_or_dev",
         split="val",
         backbone="example-b",
         train_data="none",
@@ -84,8 +85,6 @@ def run(root):
             observed={k: panel[k] for k in protocol.PROFILE},
             matched=True,
         )
-    evidence.atomic(root / "plan.json", plan)
-    command("benchmark", *project, "--freeze", root / "plan.json")
 
     def lines(name, records):
         (root / name).write_text("".join(json.dumps(row) + "\n" for row in records))
@@ -93,15 +92,16 @@ def run(root):
     lines("dev.jsonl", [dict(id=0, label="no")])
     lines("gold.jsonl", [dict(id=i, label=x) for i, x in enumerate(("yes", "yes", "no", "no"), 1)])
     (root / "score.py").write_text("def correct(label, prediction): return label == prediction\n")
+    evidence.atomic(root / "plan.json", plan)
+    command("benchmark", *project, "--freeze", root / "plan.json")
     locked = {k: evidence.digest(root / k) for k in ("dev.jsonl", "gold.jsonl", "score.py")}
     evidence.atomic(data / "EVAL_LOCK.json", dict(files=locked))
     vault = ("sealed-test", *project, "--name", "evaluation", "--action")
     command(*vault, "register", "--path", root / "gold.jsonl")
-    command(*vault, "access", "--reason", "only evaluation of this synthetic panel")
-    lines(
-        "answers.jsonl",
-        [dict(id=i, prediction=x) for i, x in enumerate(("yes", "yes", "no", None), 1)],
-    )
+    with track_eval(root, panel="gold.jsonl", config=plan) as trial:
+        command(*vault, "access", "--reason", "only evaluation of this synthetic panel")
+        lines("answers.jsonl", [dict(id=i, prediction=x) for i, x in enumerate(("yes", "yes", "no", None), 1)])
+        trial["metric"] = evidence.recompute("single_exact", [root / "gold.jsonl", root / "answers.jsonl"])["ours"]
     for name, inputs in (
         ("single_exact", ["gold.jsonl", "answers.jsonl"]),
         ("split_audit", ["dev.jsonl", "gold.jsonl"]),
@@ -121,7 +121,9 @@ def run(root):
         **ci["fields"],
         arm_id="demo",
         backbone_id=panel["backbone"],
-        track="main",
+        track="dev",
+        watermark="[DEV_ONLY]",
+        arena_class=panel["arena_class"],
         role="candidate",
         metric_name="accuracy",
         direction="higher",
@@ -135,6 +137,8 @@ def run(root):
     )
     evidence.atomic(data / "RESULTS_BOARD.json", dict(arms=[arm]))
     panel_ok = command("obligations", *project)
+    bundle = command("cold-audit-pack", *project, "--scope", "scale")
+    assert "[DEV_ONLY]" in bundle["alerts"]
     report = command(
         "truth-check", *project, "--scope", "scale", "--preflight", "--out-bundle", "-", expect=2
     )
@@ -144,11 +148,7 @@ def run(root):
     predictions = (root / "answers.jsonl").read_text().splitlines()
     (root / "answers.jsonl").write_text("\n".join(predictions[:-1]) + "\n")
     changed = command("obligations", *project, expect=2)
-    if "score" not in changed["missing"] or (proof["n"], proof["ours"], proof["invalid"]) != (
-        4,
-        0.75,
-        1,
-    ):
+    if "score" not in changed["missing"] or (proof["n"], proof["ours"], proof["invalid"]) != (4, 0.75, 1):
         raise AssertionError(changed)
     return dict(
         synthetic=True,

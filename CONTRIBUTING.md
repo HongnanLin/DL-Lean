@@ -10,6 +10,10 @@ We welcome English and Chinese. A two-row counterexample can be more useful than
 2. Replace your experiment with the smallest synthetic input that reproduces the problem. Give the expected and observed result. If a score is wrong, include the arithmetic or a public reference.
 3. Scrub credentials, personal data, private paths, unpublished results and copyrighted datasets. Do not post sensitive details in issues or pull requests.
 
+## License
+
+Please read the [project license](LICENSE) before contributing. From v1.0.1 it uses MIT + NO CLAUDE, including the exclusions and redistribution conditions in Section 2.
+
 ## Test a change
 
 Fork the repository, branch from `main`, and work in a fresh virtual environment.
@@ -27,6 +31,8 @@ PyTorch tests skip when the optional dependency is absent. Install a compatible 
 Include a regression case and a nearby valid case so a stricter check does not silently reject good results. Explain any change to input formats, units, denominators, access rules or scope. Update both READMEs when the quick start changes. Do not include raw runs or model files.
 
 ## 中文
+
+从 v1.0.1 起适用 [MIT + NO CLAUDE](LICENSE)。贡献前请阅读第 2 条的使用和再分发条件。
 
 欢迎用中文提出问题、贡献测试或建议新检查。最有帮助的反馈通常是一个两三行就能复现的反例。
 

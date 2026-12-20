@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="306" viewBox="0 0 960 306" role="img" aria-labelledby="t d">
+<title id="t">DL-Lean</title>
+<desc id="d">两次准确率均为 50%。A 答对前两题，B 答对后两题。</desc>
+<defs>
+<linearGradient id="surface" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#102a3c"/><stop offset=".65" stop-color="#0c1d2d"/><stop offset="1" stop-color="#142336"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="960" height="306" rx="20" fill="url(#surface)"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<g transform="translate(42 48)" stroke="#67efd0" stroke-width="5" stroke-linejoin="round" fill="none"><path d="M11 0H0V49H11 M43 0H54V49H43"/><path d="M12 24L23 35L43 13" stroke-linecap="round"/></g>
+<text x="112" y="95" fill="#f4f9ff" font-size="63" font-weight="760" text-anchor="start" letter-spacing="-2.8">DL-Lean</text>
+<text x="41" y="167" fill="#f4f9ff" font-size="34" font-weight="660" text-anchor="start" >两次都得了 50%</text>
+<text x="41" y="214" fill="#67efd0" font-size="34" font-weight="650" text-anchor="start" letter-spacing="-.9">四道题全变了</text>
+<text x="42" y="266" fill="#b1c6da" font-size="21" font-weight="450" text-anchor="start" >逐题核对，找出得失</text>
+<path d="M438 40V270" stroke="#365063" stroke-width="1.6"/>
+<text x="554" y="56" fill="#b1c6da" font-size="19" font-weight="530" text-anchor="middle" >01</text>
+<g transform="translate(554 103)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#67efd0"/><path d="M-13 0l9 9L14 -11" stroke="#101f2e" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(554 174)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#382f38" stroke="#ffaf93" stroke-width="1.7"/><path d="M-10 -10L10 10 M10 -10L-10 10" stroke="#ffaf93" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<text x="625" y="56" fill="#b1c6da" font-size="19" font-weight="530" text-anchor="middle" >02</text>
+<g transform="translate(625 103)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#67efd0"/><path d="M-13 0l9 9L14 -11" stroke="#101f2e" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(625 174)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#382f38" stroke="#ffaf93" stroke-width="1.7"/><path d="M-10 -10L10 10 M10 -10L-10 10" stroke="#ffaf93" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<text x="696" y="56" fill="#b1c6da" font-size="19" font-weight="530" text-anchor="middle" >03</text>
+<g transform="translate(696 103)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#382f38" stroke="#ffaf93" stroke-width="1.7"/><path d="M-10 -10L10 10 M10 -10L-10 10" stroke="#ffaf93" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(696 174)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#67efd0"/><path d="M-13 0l9 9L14 -11" stroke="#101f2e" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<text x="767" y="56" fill="#b1c6da" font-size="19" font-weight="530" text-anchor="middle" >04</text>
+<g transform="translate(767 103)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#382f38" stroke="#ffaf93" stroke-width="1.7"/><path d="M-10 -10L10 10 M10 -10L-10 10" stroke="#ffaf93" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(767 174)"><rect x="-29" y="-29" width="58" height="58" rx="12" fill="#67efd0"/><path d="M-13 0l9 9L14 -11" stroke="#101f2e" stroke-width="5" stroke-linejoin="round" fill="none" stroke-linecap="round"/></g>
+<text x="490" y="113" fill="#f4f9ff" font-size="29" font-weight="700" text-anchor="middle" >A</text>
+<text x="870" y="114" fill="#f4f9ff" font-size="34" font-weight="700" text-anchor="middle" >50%</text>
+<text x="490" y="184" fill="#f4f9ff" font-size="29" font-weight="700" text-anchor="middle" >B</text>
+<text x="870" y="185" fill="#f4f9ff" font-size="34" font-weight="700" text-anchor="middle" >50%</text>
+<text x="870" y="56" fill="#b1c6da" font-size="19" font-weight="510" text-anchor="middle" >准确率</text>
+<path d="M528.5 218v7h122v-7" stroke="#ffaf93" stroke-width="2" fill="none" opacity=".8"/>
+<text x="589.5" y="262" fill="#ffaf93" font-size="23" font-weight="660" text-anchor="middle" >改错 2 题</text>
+<path d="M670.5 218v7h122v-7" stroke="#67efd0" stroke-width="2" fill="none" opacity=".8"/>
+<text x="731.5" y="262" fill="#67efd0" font-size="23" font-weight="660" text-anchor="middle" >改对 2 题</text>
+</g>
+</svg>

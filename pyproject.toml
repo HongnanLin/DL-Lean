@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atlas-dl-lean"
-version = "0.2.2"
+version = "1.0.1"
 description = "Replay deep learning evaluations and trace reported scores to per-example evidence."
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-MITNC-1.0"
 license-files = ["LICENSE"]
 authors = [{name = "HongnanLin"}]
 requires-python = ">=3.10"
@@ -36,7 +36,7 @@ atlas-dl-lean = "atlas_dl_lean.cli:entrypoint"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["atlas_dl_lean"]
+include = ["atlas_dl_lean", "atlas_dl_lean.core", "atlas_dl_lean.engines", "atlas_dl_lean.plugins*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

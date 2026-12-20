@@ -84,9 +84,7 @@ class PublishedEvidence(unittest.TestCase):
             ),
             ob.template("trainable", "mean", "yesno"),
         )
-        self.assertTrue(
-            ev.verdict(self.p, "submission", "paper", skip_static_scan=True)["hard_failures"]
-        )
+        self.assertTrue(ev.verdict(self.p, "submission", "paper", skip_static_scan=True)["hard_failures"])
 
     def test_lone_certificate_even_with_fresh_reviewer_is_insufficient(self):
         doc = read(self.file)
@@ -98,9 +96,7 @@ class PublishedEvidence(unittest.TestCase):
             verdict = ev.verdict(self.p, scope, "paper")
             self.assertFalse(verdict["verified"])
             self.assertEqual(verdict["checks"]["recomputed_checks"]["status"], "pass")
-            self.assertEqual(
-                verdict["checks"]["obligations"]["missing"], ["eval_mutate", "split_audit"]
-            )
+            self.assertEqual(verdict["checks"]["obligations"]["missing"], ["eval_mutate", "split_audit"])
             if scope == "submission":
                 self.assertEqual(verdict["checks"]["skeptic_audit"]["status"], "pass")
         self.assertFalse(ev.verdict(self.p, "submission", "paper", writing=True)["writing_ready"])
@@ -180,9 +176,7 @@ class PublishedEvidence(unittest.TestCase):
                 metrics.write_bytes(before)
 
     def test_numbers_swapped_between_method_labels(self):
-        (self.p / "paper/table.tex").write_text(
-            "We trail A but exceed B.\nOurs 75.0\nB 85.0\nA 60.0\n"
-        )
+        (self.p / "paper/table.tex").write_text("We trail A but exceed B.\nOurs 75.0\nB 85.0\nA 60.0\n")
         for claim, cell in zip(self.f.doc["claims"], ("B 85.0", "A 60.0")):
             claim["rival_cell"]["quote"] = cell
         ev.atomic(self.f.manifest, self.f.doc)
@@ -251,11 +245,7 @@ class PublishedEvidence(unittest.TestCase):
             ("EVAL_LOCK", lambda r: r["files"].pop("panel"), "eval_lock"),
             ("RESULTS_BOARD", lambda r: r["arms"][0].update(n_samples=17), "results"),
             ("RESULTS_BOARD", lambda r: r["arms"][0].update(score=74), "results"),
-            (
-                "RESULTS_BOARD",
-                lambda r: r["arms"][0].update(evidence_paths=["observations"]),
-                "results",
-            ),
+            ("RESULTS_BOARD", lambda r: r["arms"][0].update(evidence_paths=["observations"]), "results"),
             (
                 "SEALED_TEST_VAULT",
                 lambda r: r["splits"]["evaluation"].update(access_count=7),
@@ -398,9 +388,7 @@ class PublishedEvidence(unittest.TestCase):
             ref = dict(original, benchmark=benchmark, n_samples=observed)
             result = tc.calibration_metadata(ref)
             self.assertIn(str(required), result["detail"])
-            self.assertEqual(
-                tc.calibration_metadata(dict(ref, n_samples=required))["status"], "declared"
-            )
+            self.assertEqual(tc.calibration_metadata(dict(ref, n_samples=required))["status"], "declared")
         answers = self.p / "baseline-answers.jsonl"
         write_rows(answers, [dict(id=i, prediction="no") for i in range(100)])
         tc.certify(self.p, "single_exact", ["calibration-set.jsonl", answers.name], "calibration")
@@ -474,11 +462,11 @@ class PublishedEvidence(unittest.TestCase):
             self.assertIn("sealed_test", ob.inspect(self.p)["missing"])
 
     def test_historical_alias_and_protected_sources(self):
-        path = self.p / "example_single_token"
+        path = self.p / "example_baseline_single_token"
         path.mkdir()
         (path / "script.py").write_text("x=1\n")
         self.assertEqual(checks.scan_scripts_static(path)["files_scanned"], 1)
-        self.assertTrue(ev.local(self.p, "example_single_token/script.py").is_file())
+        self.assertTrue(ev.local(self.p, "example_baseline_single_token/script.py").is_file())
         for name in ("private_key.py", "auth.py", "single_token", "secrets/foo.sh"):
             self.assertTrue(ev.PRIVATE.search(name))
         (path / "alias.py").symlink_to(path / "script.py")
@@ -627,9 +615,7 @@ class PairedTemporal(unittest.TestCase):
         )
         ev.atomic(f.source, plan)
         ev.freeze(p, f.source, reason="Controlled synthetic moment comparison")
-        write_rows(
-            p / "dev.jsonl", [dict(qid=100, vid="dev00000001_0_25", relevant_windows=[[0, 1]])]
-        )
+        write_rows(p / "dev.jsonl", [dict(qid=100, vid="dev00000001_0_25", relevant_windows=[[0, 1]])])
         gold = [
             dict(
                 qid=i,
